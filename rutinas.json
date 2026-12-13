@@ -9,12 +9,12 @@
     "descargaMax": 8
   },
   "ejercicios": {
-    "press-pecho-maquina": {
-      "nombre": "Press de pecho en máquina",
+    "press-banca-barra": {
+      "nombre": "Press de banca con barra",
       "musculo": "Pecho",
-      "db": "Leverage_Chest_Press",
+      "db": "Barbell_Bench_Press_-_Medium_Grip",
       "alt": "Press con mancuernas en banco plano",
-      "nota": "Espalda pegada al respaldo, manijas a la altura del pecho sin despegar los hombros; empuja sin bloquear los codos."
+      "nota": "Barra baja hasta tocar el pecho con los codos a unos 45°, pies firmes y glúteos pegados al banco; sube sin rebotar ni despegar la espalda."
     },
     "jalon-ancho": {
       "nombre": "Jalón al pecho agarre ancho",
@@ -23,12 +23,13 @@
       "alt": "Dominadas asistidas",
       "nota": "Tira llevando los codos hacia abajo y atrás, pecho arriba; no balancees el torso."
     },
-    "press-inclinado-maquina": {
-      "nombre": "Press inclinado en máquina",
+    "press-inclinado-mancuernas": {
+      "nombre": "Press inclinado con mancuernas",
       "musculo": "Pecho",
-      "db": "Leverage_Incline_Chest_Press",
+      "db": "Incline_Dumbbell_Press",
       "alt": "Flexiones con pies elevados",
-      "nota": "Bancada a 30-45°, baja controlado hasta sentir el estiramiento sin despegar los hombros del respaldo."
+      "nota": "Bancada a 30-45°, baja las mancuernas hasta la altura del pecho con los codos ligeramente flexionados; sube sin chocarlas arriba.",
+      "pesoPor": "mancuerna"
     },
     "remo-polea-ancho": {
       "nombre": "Remo sentado en polea agarre ancho",
@@ -38,12 +39,13 @@
       "nota": "Pecho abierto y espalda recta; saca los codos hacia atrás sin encoger los hombros.",
       "aviso": "La animación es el remo en polea estándar con agarre cerrado: usar barra ancha y abrir los codos unos 45°."
     },
-    "press-hombro-maquina": {
-      "nombre": "Press de hombro en máquina",
+    "press-hombro-mancuernas": {
+      "nombre": "Press de hombro sentado con mancuernas",
       "musculo": "Hombros",
-      "db": "Leverage_Shoulder_Press",
-      "alt": "Press sentado con mancuernas",
-      "nota": "Empuja sin arquear la zona lumbar y sin subir los hombros hasta las orejas."
+      "db": "Dumbbell_Shoulder_Press",
+      "alt": "Press de hombro con barra",
+      "nota": "Espalda pegada al respaldo, sube hasta casi juntar las mancuernas sin bloquear los codos ni subir los hombros a las orejas.",
+      "pesoPor": "mancuerna"
     },
     "elevaciones-laterales-maquina": {
       "nombre": "Elevaciones laterales en máquina",
@@ -177,6 +179,13 @@
       "alt": null,
       "nota": "Codos fijos, separa las puntas de la cuerda al bajar y vuelve controlado."
     },
+    "ext-triceps-cabeza": {
+      "nombre": "Extensión de tríceps en polea sobre la cabeza",
+      "musculo": "Tríceps",
+      "db": "Triceps_Overhead_Extension_with_Rope",
+      "alt": null,
+      "nota": "Codos altos y pegados a la cabeza: estira hacia arriba sin mover los hombros ni arquear la espalda."
+    },
     "curl-polea-baja": {
       "nombre": "Curl en polea baja",
       "musculo": "Bíceps",
@@ -271,14 +280,16 @@
       "musculo": "Bíceps",
       "db": "Dumbbell_Alternate_Bicep_Curl",
       "alt": null,
-      "nota": "Codos fijos, sube una mancuerna sin balancear el torso y baja lento."
+      "nota": "Codos fijos, sube una mancuerna sin balancear el torso y baja lento.",
+      "pesoPor": "mancuerna"
     },
     "curl-martillo": {
       "nombre": "Curl martillo",
       "musculo": "Bíceps",
       "db": "Hammer_Curls",
       "alt": null,
-      "nota": "Palmas enfrentadas, sube sin girar la muñeca ni mover los codos."
+      "nota": "Palmas enfrentadas, sube sin girar la muñeca ni mover los codos.",
+      "pesoPor": "mancuerna"
     },
     "pull-through": {
       "nombre": "Pull through en polea",
@@ -295,11 +306,11 @@
         "lunes": {
           "titulo": "tren superior",
           "ejercicios": [
-            { "ej": "press-pecho-maquina", "series": 4, "reps": "8-10", "descanso": "2-3 min" },
+            { "ej": "press-banca-barra", "series": 4, "reps": "8-10", "descanso": "2-3 min" },
             { "ej": "jalon-ancho", "series": 3, "reps": "8-10", "descanso": "2 min" },
-            { "ej": "press-inclinado-maquina", "series": 3, "reps": "8-10", "descanso": "2 min" },
+            { "ej": "press-inclinado-mancuernas", "series": 3, "reps": "8-10", "descanso": "2 min" },
             { "ej": "remo-polea-ancho", "series": 3, "reps": "8-10", "descanso": "2 min" },
-            { "ej": "press-hombro-maquina", "series": 3, "reps": "8-10", "descanso": "2 min" },
+            { "ej": "press-hombro-mancuernas", "series": 3, "reps": "8-10", "descanso": "2 min" },
             { "ej": "elevaciones-laterales-maquina", "series": 3, "reps": "12-15", "descanso": "60-90 s" },
             { "ej": "ext-triceps-polea", "series": 3, "reps": "10-12", "descanso": "60-90 s" },
             { "ej": "curl-predicador", "series": 3, "reps": "10-12", "descanso": "60-90 s" }
@@ -331,7 +342,7 @@
         "jueves": {
           "titulo": "brazos, pecho ligero y abdomen",
           "ejercicios": [
-            { "ej": "press-inclinado-maquina", "nombre": "Press inclinado en máquina (ligero)", "series": 3, "reps": "10", "descanso": "2 min" },
+            { "ej": "press-inclinado-mancuernas", "nombre": "Press inclinado con mancuernas (ligero)", "series": 3, "reps": "10", "descanso": "2 min" },
             { "ej": "press-triceps-maquina", "series": 4, "reps": "8-10", "descanso": "2 min" },
             { "ej": "curl-predicador", "series": 3, "reps": "8-10", "descanso": "90 s" },
             { "ej": "ext-triceps-cuerda", "series": 3, "reps": "12-15", "descanso": "60-90 s" },
@@ -362,7 +373,9 @@
             { "ej": "jalon-supino", "series": 2, "reps": "12", "descanso": "90 s" },
             { "ej": "face-pull", "series": 3, "reps": "12-15", "descanso": "60 s" },
             { "ej": "pajaros-maquina", "series": 3, "reps": "12-15", "descanso": "60 s" },
-            { "ej": "ext-triceps-cuerda", "series": 3, "reps": "12-15", "descanso": "60 s" }
+            { "ej": "ext-triceps-cabeza", "series": 3, "reps": "12-15", "descanso": "60 s" },
+            { "ej": "curl-martillo", "nombre": "Curl martillo con mancuernas", "series": 2, "reps": "10-12", "descanso": "60 s" },
+            { "ej": "curl-predicador", "series": 2, "reps": "10-12", "descanso": "60 s" }
           ]
         },
         "martes": {

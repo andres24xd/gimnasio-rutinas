@@ -15,6 +15,12 @@
   const K_USUARIO = 'gimnasio.usuario';
   const K_RUTINAS = 'gimnasio.rutinas.v1';
   const kDatos = (u) => 'gimnasio.datos.' + u;
+  // Nombres de ids retirados del catálogo, para mostrar historial viejo sin romper
+  const NOMBRES_VIEJOS = {
+    'press-pecho-maquina': 'Press de pecho en máquina',
+    'press-inclinado-maquina': 'Press inclinado en máquina',
+    'press-hombro-maquina': 'Press de hombro en máquina'
+  };
 
   const fmt = (n) => {
     if (n === '' || n === null || n === undefined || isNaN(n)) return '';
@@ -129,24 +135,30 @@
     return fechaISO(f);
   }
 
+  function nuevoEstadoEjercicio(it) {
+    const spec = repsSpec(it.reps);
+    const p = datos.prog[it.ej];
+    const pesoBase = p && p.prox ? p.prox.peso : p && p.peso ? p.peso : '';
+    const repsBase = p && p.prox ? p.prox.reps : spec.min;
+    return {
+      series: Array.from({ length: it.series }, () => ({ peso: pesoBase, reps: repsBase, ok: false })),
+      tecnica: true,
+      abierto: false,
+      completo: false,
+      sugerencia: null
+    };
+  }
+
   function asegurarSesion(fecha, dia) {
-    let s = datos.sesiones[fecha];
-    if (s && s.dia === dia && s.usuario === usuario && s.ejercicios) return s;
     const lista = ejerciciosDelDia(dia) || [];
+    let s = datos.sesiones[fecha];
+    if (s && s.dia === dia && s.usuario === usuario && s.ejercicios) {
+      // La rutina pudo cambiar: agrega los ejercicios nuevos sin tocar los ya cargados.
+      lista.forEach((it) => { if (!s.ejercicios[it.ej]) s.ejercicios[it.ej] = nuevoEstadoEjercicio(it); });
+      return s;
+    }
     s = { fecha, dia, usuario, vacia: true, ejercicios: {} };
-    lista.forEach((it) => {
-      const spec = repsSpec(it.reps);
-      const p = datos.prog[it.ej];
-      const pesoBase = p && p.prox ? p.prox.peso : p && p.peso ? p.peso : '';
-      const repsBase = p && p.prox ? p.prox.reps : spec.min;
-      s.ejercicios[it.ej] = {
-        series: Array.from({ length: it.series }, () => ({ peso: pesoBase, reps: repsBase, ok: false })),
-        tecnica: true,
-        abierto: false,
-        completo: false,
-        sugerencia: null
-      };
-    });
+    lista.forEach((it) => { s.ejercicios[it.ej] = nuevoEstadoEjercicio(it); });
     datos.sesiones[fecha] = s;
     return s;
   }
@@ -347,8 +359,10 @@
       if (!esDescanso) {
         const s = datos.sesiones[fecha];
         if (s && s.usuario === usuario) {
-          const tot = Object.keys(s.ejercicios).length;
-          const ok = Object.keys(s.ejercicios).filter((k) => s.ejercicios[k].completo).length;
+          // Ignora ids retirados del catálogo (sesiones viejas con las máquinas)
+          const claves = Object.keys(s.ejercicios).filter((k) => rutinas.ejercicios[k]);
+          const tot = claves.length;
+          const ok = claves.filter((k) => s.ejercicios[k].completo).length;
           estado = ok ? ok + '/' + tot : '—';
         } else estado = '—';
       } else estado = '—';
@@ -390,7 +404,8 @@
     const pct = item.series ? Math.round((hechas / item.series) * 100) : 0;
     const img0 = 'img/ex/' + e.db + '_0.jpg';
     const img1 = 'img/ex/' + e.db + '_1.jpg';
-    const desc = item.series + ' × ' + item.reps + ' · descanso ' + item.descanso;
+    const porMancuerna = e.pesoPor === 'mancuerna';
+    const desc = item.series + ' × ' + item.reps + ' · descanso ' + item.descanso + (porMancuerna ? ' · peso por mancuerna' : '');
 
     let cuerpo = '';
     cuerpo += '<div class="anim" data-anim="' + esc(item.ej) + '">' +
@@ -409,11 +424,11 @@
         '<div class="alt-contenido" hidden><b>Alternativa:</b> ' + esc(e.alt) + '</div>';
     }
 
-    cuerpo += '<div class="seccion-titulo">Series · peso y reps reales</div><div class="series">';
+    cuerpo += '<div class="seccion-titulo">Series · ' + (porMancuerna ? 'peso por mancuerna y reps reales' : 'peso y reps reales') + '</div><div class="series">';
     est.series.forEach((s, i) => {
       cuerpo += '<div class="serie' + (s.ok ? ' ok' : '') + '" data-serie="' + i + '">' +
         '<div class="serie-n">' + (i + 1) + '</div>' +
-        '<label class="campo"><input type="number" inputmode="decimal" step="any" min="0" data-campo="peso" data-i="' + i + '" value="' + (s.peso === '' || s.peso == null || isNaN(Number(s.peso)) ? '' : Number(s.peso)) + '" placeholder="peso"><span>kg</span></label>' +
+        '<label class="campo"><input type="number" inputmode="decimal" step="any" min="0" data-campo="peso" data-i="' + i + '" value="' + (s.peso === '' || s.peso == null || isNaN(Number(s.peso)) ? '' : Number(s.peso)) + '" placeholder="' + (porMancuerna ? 'peso c/u' : 'peso') + '"><span>kg</span></label>' +
         '<label class="campo"><input type="number" inputmode="numeric" step="1" min="0" data-campo="reps" data-i="' + i + '" value="' + (s.reps === '' || s.reps == null || isNaN(Number(s.reps)) ? '' : Number(s.reps)) + '" placeholder="reps"><span>' + (spec.unidad === 'seg' ? 's' : 'reps') + '</span></label>' +
         '<button class="check-serie' + (s.ok ? ' ok' : '') + '" type="button" data-check="' + i + '" aria-pressed="' + (s.ok ? 'true' : 'false') + '" aria-label="Marcar serie ' + (i + 1) + ' como hecha">✓</button>' +
         '</div>';
@@ -654,7 +669,7 @@
           const ok = e.series.filter((x) => x.ok);
           const pesos = ok.map((x) => Number(x.peso)).filter((n) => n > 0);
           const reps = ok.map((x) => Number(x.reps)).filter((n) => !isNaN(n));
-          const nombre = (rutinas.ejercicios[k] && rutinas.ejercicios[k].nombre) || k;
+          const nombre = (rutinas.ejercicios[k] && rutinas.ejercicios[k].nombre) || NOMBRES_VIEJOS[k] || k;
           const resumen = ok.length
             ? (pesos.length ? fmt(Math.max.apply(null, pesos)) + ' kg × ' : '') + (reps.length ? Math.max.apply(null, reps) : '')
             : 'sin series';
