@@ -36,7 +36,7 @@
       "db": "Seated_Cable_Rows",
       "alt": "Remo con barra inclinado",
       "nota": "Pecho abierto y espalda recta; saca los codos hacia atrás sin encoger los hombros.",
-      "aviso": "free-exercise-db no tiene la variante de agarre ancho; la animación es el remo sentado en polea estándar."
+      "aviso": "La animación es el remo en polea estándar con agarre cerrado: usar barra ancha y abrir los codos unos 45°."
     },
     "press-hombro-maquina": {
       "nombre": "Press de hombro en máquina",
@@ -228,7 +228,8 @@
       "musculo": "Espalda",
       "db": "Seated_Cable_Rows",
       "alt": null,
-      "nota": "Codos abiertos a unos 45°, saca el pecho y no encogas los hombros."
+      "nota": "Codos abiertos a unos 45°, saca el pecho y no encogas los hombros.",
+      "aviso": "La animación muestra agarre cerrado: usar barra ancha y abrir los codos unos 45°."
     },
     "jalon-supino": {
       "nombre": "Jalón al pecho agarre supino, ancho de hombros",
@@ -240,10 +241,9 @@
     "pajaros-maquina": {
       "nombre": "Pájaros en máquina",
       "musculo": "Hombros (deltoides posteriores)",
-      "db": "Reverse_Flyes",
+      "db": "Reverse_Machine_Flyes",
       "alt": null,
-      "nota": "Pecho apoyado, abre los brazos con codos ligeramente flexionados y aprieta arriba.",
-      "aviso": "No hay pájaros en máquina (reverse pec deck) en free-exercise-db; la animación es el pájaro con mancuernas."
+      "nota": "Pecho apoyado, abre los brazos con codos ligeramente flexionados y aprieta arriba."
     },
     "zancada-estatica": {
       "nombre": "Zancada estática",

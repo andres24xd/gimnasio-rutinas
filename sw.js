@@ -1,5 +1,5 @@
 /* Service Worker: la app funciona sin internet */
-const CACHE = 'gimnasio-v1';
+const CACHE = 'gimnasio-v2';
 const SHELL = [
   'index.html',
   'css/styles.css',
