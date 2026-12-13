@@ -5,11 +5,11 @@ Sin backend: todo se guarda en `localStorage` del dispositivo y la app funciona 
 
 ## Cómo usarla
 
-1. Al abrir, elegís quién entrena.
-2. Se muestra el día de hoy (sábado y domingo: descanso). Podés cambiar a cualquier día con la barra superior.
+1. Al abrir, eliges quién entrena.
+2. Se muestra el día de hoy (sábado y domingo: descanso). Puedes cambiar a cualquier día con la barra superior; la barra siempre muestra la semana calendario actual, de lunes a domingo. Los días futuros se pueden ver, pero no se pueden registrar.
 3. En cada ejercicio: animación de la posición inicial y final, músculo principal, series × rango de reps, peso, descanso y nota de técnica.
-4. Cargás el peso y las reps reales de cada serie y la marcás con ✓. Al marcarla arranca el temporizador de descanso.
-5. Cuando completás todas las series con buena técnica, la app sugiere qué hacer la próxima semana.
+4. Cargas el peso y las reps reales de cada serie y la marcas con ✓. Al marcarla arranca el temporizador de descanso.
+5. Cuando completas todas las series con buena técnica, la app sugiere qué hacer la próxima semana.
 
 ## Estructura
 
@@ -36,7 +36,7 @@ Todo vive en `rutinas.json`:
   sobrescribe ahí mismo (por ejemplo `nombre`, `series`, `reps`, `descanso`).
 - **`config`**: incremento de peso por defecto y cuántas semanas antes de la descarga.
 
-Después de editar, recargá la página. La versión cacheada se actualiza sola al volver a entrar con
+Después de editar, recarga la página. La versión cacheada se actualiza sola al volver a entrar con
 internet.
 
 ## Progresión

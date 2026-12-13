@@ -126,13 +126,23 @@
 
   /* ---------------- sesiones ---------------- */
   function fechaParaDia(dia) {
+    // Siempre la semana calendario actual, de lunes a domingo
     const hoy = new Date();
     const dows = { domingo: 0, lunes: 1, martes: 2, miercoles: 3, jueves: 4, viernes: 5, sabado: 6 };
-    const objetivo = dows[dia];
-    let off = (objetivo - hoy.getDay() + 7) % 7;
-    if (off > 3) off -= 7;
-    const f = new Date(hoy.getFullYear(), hoy.getMonth(), hoy.getDate() + off);
+    const desdeLunes = (hoy.getDay() - 1 + 7) % 7;
+    const lunes = new Date(hoy.getFullYear(), hoy.getMonth(), hoy.getDate() - desdeLunes);
+    const idx = (dows[dia] - 1 + 7) % 7;
+    const f = new Date(lunes.getFullYear(), lunes.getMonth(), lunes.getDate() + idx);
     return fechaISO(f);
+  }
+
+  function esFuturo(fecha) { return fecha > hoyISO(); }
+
+  // Lunes de la semana a la que pertenece la fecha (para contar semanas entrenadas)
+  function claveSemana(fecha) {
+    const f = new Date(fecha.slice(0, 4), fecha.slice(5, 7) - 1, fecha.slice(8, 10));
+    const desdeLunes = (f.getDay() - 1 + 7) % 7;
+    return fechaISO(new Date(f.getFullYear(), f.getMonth(), f.getDate() - desdeLunes));
   }
 
   function nuevoEstadoEjercicio(it) {
@@ -170,11 +180,16 @@
 
   /* ---------------- progresión ---------------- */
   function estadoProg(ejId) {
-    if (!datos.prog[ejId]) datos.prog[ejId] = { peso: 0, semanasTope: 0, prox: null, maxReps: 0 };
-    return datos.prog[ejId];
+    if (!datos.prog[ejId]) datos.prog[ejId] = { peso: 0, semanas: 0, semanaClave: null, prox: null, maxReps: 0, enDescarga: false };
+    const p = datos.prog[ejId];
+    // Dato guardado de versiones anteriores: se conserva y se adapta a la lógica nueva
+    if (p.semanas === undefined) p.semanas = p.semanasTope || 0;
+    if (p.semanaClave === undefined) p.semanaClave = null;
+    if (p.enDescarga === undefined) p.enDescarga = !!(p.prox && p.prox.tipo === 'descarga');
+    return p;
   }
 
-  function calcularSugerencia(item, estado) {
+  function calcularSugerencia(item, estado, fecha) {
     const spec = repsSpec(item.reps);
     const series = estado.series;
     const hechas = series.filter((s) => s.ok);
@@ -185,25 +200,55 @@
     if (!pesos.length || !reps.length) return null;
 
     const peso = pesos.reduce((a, b) => a + b, 0) / pesos.length;
+    const minReps = Math.min.apply(null, reps);
     const maxReps = Math.max.apply(null, reps);
-    const enTope = maxReps >= spec.max && estado.tecnica !== false;
+    // Sube solo si TODAS las series llegaron al tope (se compara con el mínimo de reps)
+    const enTope = minReps >= spec.max && estado.tecnica !== false;
     const c = cfg();
     const p = estadoProg(item.ej);
+    const clave = claveSemana(fecha || hoyISO());
+    if (p.enDescarga && p.semanaDescarga === undefined) p.semanaDescarga = clave;
+
+    // La semana de descarga no manda el peso base de la siguiente: se vuelve al de antes
+    if (p.enDescarga) {
+      const base = p.pesoAntesDescarga || p.peso;
+      let s;
+      if (clave === p.semanaDescarga) {
+        // Misma semana: solo se reconfirma la descarga
+        s = { tipo: 'descarga', peso: redondearPeso(base * 0.6), reps: spec.min, semanas: 0 };
+      } else {
+        s = { tipo: 'vuelta', peso: redondearPeso(base), reps: spec.min, minReps };
+        p.enDescarga = false;
+        p.peso = s.peso;
+        p.semanas = 1;
+        p.semanaClave = clave;
+      }
+      p.prox = s;
+      estado.sugerencia = s;
+      return s;
+    }
+
     p.peso = redondearPeso(peso);
     p.maxReps = maxReps;
 
+    // Semanas entrenadas desde la última descarga (cada N), sin depender de llegar al tope
+    if (p.semanaClave !== clave) {
+      p.semanas = (p.semanas || 0) + 1;
+      p.semanaClave = clave;
+    }
+
     let s;
-    if (enTope) {
-      p.semanasTope = (p.semanasTope || 0) + 1;
-      if (p.semanasTope >= c.descargaSemanas) {
-        s = { tipo: 'descarga', peso: redondearPeso(peso * 0.6), reps: spec.min, semanas: p.semanasTope };
-        p.semanasTope = 0;
-      } else {
-        s = { tipo: 'subida', peso: redondearPeso(peso + c.incremento), reps: spec.min, semanas: p.semanasTope };
-      }
+    if (p.semanas >= c.descargaSemanas) {
+      s = { tipo: 'descarga', peso: redondearPeso(peso * 0.6), reps: spec.min, semanas: p.semanas };
+      p.semanas = 0;
+      p.enDescarga = true;
+      p.semanaDescarga = clave;
+      p.pesoAntesDescarga = redondearPeso(peso);
+    } else if (enTope) {
+      s = { tipo: 'subida', peso: redondearPeso(peso + c.incremento), reps: spec.min, semanas: p.semanas };
     } else {
-      p.semanasTope = 0;
-      s = { tipo: 'mantener', peso: redondearPeso(peso), reps: Math.min(spec.max, maxReps + 1), maxReps };
+      // Mantiene el peso y pide una rep más sobre la serie más baja
+      s = { tipo: 'mantener', peso: redondearPeso(peso), reps: Math.min(spec.max, minReps + 1), minReps, semanas: p.semanas };
     }
     p.prox = s;
     estado.sugerencia = s;
@@ -214,12 +259,15 @@
     if (!s) return '';
     const inc = fmt(cfg().incremento);
     if (s.tipo === 'subida') {
-      return 'Todas las series en el tope con buena técnica → la próxima semana sube a <b>' + fmt(s.peso) + ' kg × ' + s.reps + '</b> (menor aumento: ' + inc + ' kg).';
+      return 'Todas las series llegaron al tope con buena técnica → la próxima semana subes a <b>' + fmt(s.peso) + ' kg × ' + s.reps + '</b> (menor aumento: ' + inc + ' kg).';
     }
     if (s.tipo === 'mantener') {
-      return 'Mantén <b>' + fmt(s.peso) + ' kg</b> y la próxima semana apunta a <b>' + s.reps + ' reps</b>.';
+      return 'Todavía no llegas al tope en todas las series → mantienes <b>' + fmt(s.peso) + ' kg</b> y la próxima semana apuntas a <b>' + s.reps + ' reps</b> (una más que tu serie más baja).';
     }
-    return 'Llevas ' + (cfg().descargaSemanas) + ' semanas en el tope: toca <b>semana de descarga</b> → baja a <b>' + fmt(s.peso) + ' kg × ' + s.reps + '</b> y retoma la subida después.';
+    if (s.tipo === 'vuelta') {
+      return 'Terminó la semana de descarga → la próxima semana vuelves a <b>' + fmt(s.peso) + ' kg × ' + s.reps + '</b> (el peso de la descarga no se tomó como base).';
+    }
+    return 'Llevas ' + (cfg().descargaSemanas) + ' semanas entrenadas desde la última descarga: toca <b>semana de descarga</b> → baja a <b>' + fmt(s.peso) + ' kg × ' + s.reps + '</b> y retomas la subida después.';
   }
 
   /* ---------------- animación de imágenes ---------------- */
@@ -270,7 +318,7 @@
     $('#temp-tiempo').textContent = m + ':' + String(s).padStart(2, '0');
     $('#temp-modo').textContent = temp.modo === 'plancha' ? 'Plancha' : 'Descanso';
     bar.style.width = (temp.total ? Math.max(0, Math.min(100, (temp.restante / temp.total) * 100)) : 0) + '%';
-    $('#temp-nota').textContent = temp.modo === 'plancha' ? 'aguantá hasta el final' : 'empezá la próxima serie';
+    $('#temp-nota').textContent = temp.modo === 'plancha' ? 'aguanta hasta el final' : 'empieza la próxima serie';
     $('#temp-pausa').textContent = temp.corriendo ? 'Pausa' : 'Seguir';
     $('#timer-dot').hidden = !temp.corriendo;
   }
@@ -367,8 +415,8 @@
         } else estado = '—';
       } else estado = '—';
       const esHoy = fecha === hoyISO();
-      return '<button type="button" class="dia-chip' + (dia === diaSel ? ' activo' : '') + (esDescanso ? ' descanso' : '') + (esHoy ? ' hoy' : '') + '" data-dia="' + dia + '">' +
-        '<b>' + CORTO[dia] + '</b><span class="dia-estado">' + (esDescanso ? 'desc' : estado) + '</span></button>';
+      return '<button type="button" class="dia-chip' + (dia === diaSel ? ' activo' : '') + (esDescanso ? ' descanso' : '') + (esHoy ? ' hoy' : '') + '" data-dia="' + dia + '" title="' + esc(fechaLarga(fecha)) + '">' +
+        '<b>' + CORTO[dia] + '</b><span class="dia-num">' + Number(fecha.slice(8, 10)) + '</span><span class="dia-estado">' + (esDescanso ? 'desc' : estado) + '</span></button>';
     }).join('');
   }
 
@@ -406,6 +454,8 @@
     const img1 = 'img/ex/' + e.db + '_1.jpg';
     const porMancuerna = e.pesoPor === 'mancuerna';
     const desc = item.series + ' × ' + item.reps + ' · descanso ' + item.descanso + (porMancuerna ? ' · peso por mancuerna' : '');
+    const futuro = esFuturo(sesion.fecha);
+    const dis = futuro ? ' disabled' : '';
 
     let cuerpo = '';
     cuerpo += '<div class="anim" data-anim="' + esc(item.ej) + '">' +
@@ -414,6 +464,8 @@
       '<div class="anim-barra"><button class="anim-btn" type="button" data-anim-btn>⏸ Pausar</button>' +
       '<button class="anim-btn" type="button" data-temp-ej>⏱ Descanso ' + esc(item.descanso) + '</button></div>' +
       '</div>';
+
+    if (futuro) cuerpo += '<p class="nota-aviso">ℹ <span>Día futuro: puedes ver la rutina, pero todavía no puedes registrar.</span></p>';
 
     if (e.destacada) cuerpo += '<p class="nota-especial">⚠ ' + esc(e.nota) + '</p>';
     if (e.nota) cuerpo += '<p class="nota-tec"><b>Técnica:</b> ' + esc(e.nota) + (e.notaExtra ? ' ' + esc(e.notaExtra) : '') + '</p>';
@@ -428,21 +480,21 @@
     est.series.forEach((s, i) => {
       cuerpo += '<div class="serie' + (s.ok ? ' ok' : '') + '" data-serie="' + i + '">' +
         '<div class="serie-n">' + (i + 1) + '</div>' +
-        '<label class="campo"><input type="number" inputmode="decimal" step="any" min="0" data-campo="peso" data-i="' + i + '" value="' + (s.peso === '' || s.peso == null || isNaN(Number(s.peso)) ? '' : Number(s.peso)) + '" placeholder="' + (porMancuerna ? 'peso c/u' : 'peso') + '"><span>kg</span></label>' +
-        '<label class="campo"><input type="number" inputmode="numeric" step="1" min="0" data-campo="reps" data-i="' + i + '" value="' + (s.reps === '' || s.reps == null || isNaN(Number(s.reps)) ? '' : Number(s.reps)) + '" placeholder="reps"><span>' + (spec.unidad === 'seg' ? 's' : 'reps') + '</span></label>' +
-        '<button class="check-serie' + (s.ok ? ' ok' : '') + '" type="button" data-check="' + i + '" aria-pressed="' + (s.ok ? 'true' : 'false') + '" aria-label="Marcar serie ' + (i + 1) + ' como hecha">✓</button>' +
+        '<label class="campo"><input type="number" inputmode="decimal" step="any" min="0" data-campo="peso" data-i="' + i + '"' + dis + ' value="' + (s.peso === '' || s.peso == null || isNaN(Number(s.peso)) ? '' : Number(s.peso)) + '" placeholder="' + (porMancuerna ? 'peso c/u' : 'peso') + '"><span>kg</span></label>' +
+        '<label class="campo"><input type="number" inputmode="numeric" step="1" min="0" data-campo="reps" data-i="' + i + '"' + dis + ' value="' + (s.reps === '' || s.reps == null || isNaN(Number(s.reps)) ? '' : Number(s.reps)) + '" placeholder="reps"><span>' + (spec.unidad === 'seg' ? 's' : 'reps') + '</span></label>' +
+        '<button class="check-serie' + (s.ok ? ' ok' : '') + '" type="button" data-check="' + i + '"' + dis + ' aria-pressed="' + (s.ok ? 'true' : 'false') + '" aria-label="Marcar serie ' + (i + 1) + ' como hecha">✓</button>' +
         '</div>';
     });
     cuerpo += '</div>';
 
     cuerpo += '<div class="ex-acciones">' +
-      '<button class="btn ' + (est.completo ? 'btn-ok' : 'btn-primario') + '" type="button" data-completo>' + (est.completo ? '✓ Ejercicio hecho' : 'Marcar completo') + '</button>' +
+      '<button class="btn ' + (est.completo ? 'btn-ok' : 'btn-primario') + '" type="button" data-completo' + dis + '>' + (est.completo ? '✓ Ejercicio hecho' : 'Marcar completo') + '</button>' +
       '<button class="btn" type="button" data-temp-ej2>⏱ Descanso</button>' +
       '</div>';
 
     if (est.tecnica === undefined) est.tecnica = true;
     cuerpo += '<label class="tecnica-fila"' + '>' +
-      '<input type="checkbox" data-tecnica style="width:22px;height:22px;accent-color:var(--ok)"' + (est.tecnica ? ' checked' : '') + '> ' +
+      '<input type="checkbox" data-tecnica style="width:22px;height:22px;accent-color:var(--ok)"' + (est.tecnica ? ' checked' : '') + dis + '> ' +
       '<span>La técnica estuvo bien en todas las series</span></label>';
 
     if (est.sugerencia) cuerpo += '<div class="sugerencia' + (est.sugerencia.tipo === 'descarga' ? ' descarga' : '') + '">📈 ' + textoSugerencia(est.sugerencia, item) + '</div>';
@@ -468,10 +520,11 @@
     pintarDias();
 
     if (DESCANSO.indexOf(dia) >= 0) {
+      const esHoy = fechaParaDia(dia) === hoyISO();
       cont.innerHTML = '<div class="descanso-vista">' +
         '<svg viewBox="0 0 64 64" width="76" height="76"><path d="M14 40c6-10 12-14 18-14s12 4 18 14" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/><circle cx="32" cy="16" r="7"/><path d="M8 48h48" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg>' +
-        '<h2>Descanso</h2><p>Hoy no toca entrenar. Recuperá: dormí bien, hidratate y comé proteína.</p>' +
-        '<p style="color:var(--txt-3)">Podés mirar tu progreso o el historial abajo.</p></div>';
+        '<h2>Descanso</h2><p>' + (esHoy ? 'Hoy no toca entrenar.' : 'Este día es de descanso.') + ' Recupera: duerme bien, hidrátate y come proteína.</p>' +
+        '<p style="color:var(--txt-3)">Puedes mirar tu progreso o el historial abajo.</p></div>';
       return;
     }
 
@@ -596,7 +649,7 @@
     const pts = puntosHistorial(ejSel);
     const p = datos.prog[ejSel] || {};
     if (!pts.length) {
-      html += '<div class="vacio"><h2>Sin datos todavía</h2><p>Terminá tu primera serie de este ejercicio y acá vas a ver la gráfica.</p></div>';
+      html += '<div class="vacio"><h2>Sin datos todavía</h2><p>Termina tu primera serie de este ejercicio y acá vas a ver la gráfica.</p></div>';
     } else {
       const primero = pts[0], ultimo = pts[pts.length - 1];
       const delta = ultimo.peso && primero.peso ? ultimo.peso - primero.peso : 0;
@@ -610,13 +663,13 @@
       if (p.prox) {
         html += '<div class="sugerencia' + (p.prox.tipo === 'descarga' ? ' descarga' : '') + '">📈 <b>Próxima semana:</b> ' +
           (p.prox.tipo === 'descarga' ? 'semana de descarga → ' : '') + fmt(p.prox.peso) + ' kg × ' + p.prox.reps +
-          (p.semanasTope ? ' · semanas en el tope: ' + p.semanasTope + '/' + cfg().descargaSemanas : '') + '</div>';
+          (p.semanas ? ' · semanas entrenadas: ' + p.semanas + '/' + cfg().descargaSemanas : '') + '</div>';
       }
       const ult = pts[pts.length - 1];
       html += '<div class="bloque"><div class="dato-linea"><span>Última sesión</span><b>' + fechaLarga(ult.fecha) + '</b></div>' +
         '<div class="dato-linea"><span>Series hechas</span><b>' + ult.hechas + ' de ' + ult.total + '</b></div>' +
         '<div class="dato-linea"><span>Mejores reps</span><b>' + ult.reps + '</b></div>' +
-        '<div class="dato-linea"><span>Semanas en el tope</span><b>' + (p.semanasTope || 0) + ' / ' + cfg().descargaSemanas + '</b></div></div>';
+        '<div class="dato-linea"><span>Semanas desde la descarga</span><b>' + (p.semanas || 0) + ' / ' + cfg().descargaSemanas + '</b></div></div>';
     }
     cont.innerHTML = html;
     refrescarVista = pintarProgreso;
@@ -694,13 +747,13 @@
       '<div class="bloque"><h3>Usuario</h3><p>Los datos se guardan por separado en este dispositivo.</p>' +
       '<div class="acciones"><button class="btn btn-ancho" type="button" data-cambiar-usuario>Cambiar usuario (ahora: ' + esc(rutinas.usuarios[usuario].nombre) + ')</button></div></div>' +
 
-      '<div class="bloque"><h3>Incremento de peso</h3><p>Es el aumento que se sugiere la semana siguiente cuando llegás al tope del rango con buena técnica.</p>' +
+      '<div class="bloque"><h3>Incremento de peso</h3><p>Es el aumento que se sugiere la semana siguiente cuando todas las series llegan al tope del rango con buena técnica.</p>' +
       '<div class="segmentado">' + incrementos.map((n) => '<button type="button" class="' + (Number(c.incremento) === Number(n) ? 'activo' : '') + '" data-inc="' + n + '">' + fmt(n) + ' kg</button>').join('') + '</div></div>' +
 
-      '<div class="bloque"><h3>Semana de descarga</h3><p>Después de tantas semanas seguidas en el tope del rango, se sugiere bajar el peso una semana.</p>' +
+      '<div class="bloque"><h3>Semana de descarga</h3><p>Después de tantas semanas entrenadas seguidas desde la última descarga, se sugiere bajar el peso una semana.</p>' +
       '<div class="segmentado">' + semanas.map((n) => '<button type="button" class="' + (Number(c.descargaSemanas) === Number(n) ? 'activo' : '') + '" data-desc="' + n + '">' + n + ' semanas</button>').join('') + '</div></div>' +
 
-      '<div class="bloque"><h3>Respaldo</h3><p>Exportá tus datos a un archivo y volvé a importarlos si cambiás de celular o borras el navegador.</p>' +
+      '<div class="bloque"><h3>Respaldo</h3><p>Exporta tus datos a un archivo y vuelve a importarlos si cambias de celular o borras el navegador.</p>' +
       '<div class="acciones"><button class="btn btn-ancho btn-primario" type="button" data-exportar>⬇ Exportar datos</button>' +
       '<button class="btn btn-ancho" type="button" data-importar>⬆ Importar respaldo</button></div></div>' +
 
@@ -747,7 +800,7 @@
         toast('Datos importados');
         render();
       } catch (e) {
-        alert('No se pudo leer el archivo. Asegurate de que sea el JSON exportado desde esta app.');
+        alert('No se pudo leer el archivo. Asegúrate de que sea el JSON exportado desde esta app.');
       }
     };
     lector.readAsText(file);
@@ -879,6 +932,10 @@
         iniciarTemporizador('descanso', descansoSeg(item.descanso));
         return;
       }
+      if (esFuturo(sesion.fecha) && (t.closest('[data-check]') || t.closest('[data-completo]'))) {
+        toast('Este día es futuro: puedes verlo, pero todavía no puedes registrar.');
+        return;
+      }
       const check = t.closest('[data-check]');
       if (check) {
         const i = Number(check.dataset.check);
@@ -892,7 +949,7 @@
         check.classList.toggle('ok', serie.ok);
         check.setAttribute('aria-pressed', serie.ok ? 'true' : 'false');
         if (serie.ok) iniciarTemporizador('descanso', descansoSeg(item.descanso));
-        recalcular(item, est);
+        recalcular(item, est, sesion.fecha);
         actualizarProgresoDia();
         return;
       }
@@ -902,7 +959,7 @@
         est.series.forEach((s) => { s.ok = true; });
         est.completo = !yaEstaba;
         if (!est.completo) est.sugerencia = null;
-        else recalcular(item, est);
+        else recalcular(item, est, sesion.fecha);
         guardar();
         const y = window.scrollY;
         pintarDia();
@@ -919,6 +976,7 @@
       if (!card) return;
       const sesion = sesionActual();
       if (!sesion) return;
+      if (esFuturo(sesion.fecha)) return;
       const est = sesion.ejercicios[card.dataset.ej];
       if (!est) return;
       const i = Number(inp.dataset.i);
@@ -935,11 +993,12 @@
       const card = cb.closest('.ex');
       const sesion = sesionActual();
       if (!card || !sesion) return;
+      if (esFuturo(sesion.fecha)) return;
       const est = sesion.ejercicios[card.dataset.ej];
       est.tecnica = cb.checked;
       sesion.vacia = false;
       const item = (ejerciciosDelDia(diaSel) || []).find((x) => x.ej === card.dataset.ej);
-      if (est.completo && item) { est.sugerencia = null; recalcular(item, est); const y = window.scrollY; pintarDia(); window.scrollTo(0, y); }
+      if (est.completo && item) { est.sugerencia = null; recalcular(item, est, sesion.fecha); const y = window.scrollY; pintarDia(); window.scrollTo(0, y); }
       guardar();
     });
 
@@ -949,9 +1008,9 @@
     });
   }
 
-  function recalcular(item, est) {
+  function recalcular(item, est, fecha) {
     if (!est.completo) { est.sugerencia = null; return; }
-    const s = calcularSugerencia(item, est);
+    const s = calcularSugerencia(item, est, fecha);
     if (s) {
       const card = $('.ex[data-ej="' + item.ej + '"]');
       if (card) {
@@ -973,7 +1032,7 @@
     try {
       rutinas = await cargarRutinas();
     } catch (e) {
-      document.body.innerHTML = '<div class="vacio"><h2>No se pudo cargar la rutina</h2><p>Necesitás conexión la primera vez. Recargá la página.</p></div>';
+      document.body.innerHTML = '<div class="vacio"><h2>No se pudo cargar la rutina</h2><p>Necesitas conexión la primera vez. Recarga la página.</p></div>';
       return;
     }
     const u = localStorage.getItem(K_USUARIO);

@@ -153,9 +153,10 @@ img { display: block; max-width: 100%; }
   color: var(--txt-2);
 }
 .dia-chip b { font-size: .95rem; color: var(--txt); font-weight: 700; }
+.dia-chip .dia-num { font-size: .68rem; color: var(--txt-2); font-weight: 600; line-height: 1; }
 .dia-chip .dia-estado { font-size: .65rem; color: var(--txt-3); }
 .dia-chip.activo { background: var(--acc); border-color: var(--acc); color: #fff; }
-.dia-chip.activo b, .dia-chip.activo .dia-estado { color: #fff; }
+.dia-chip.activo b, .dia-chip.activo .dia-num, .dia-chip.activo .dia-estado { color: #fff; }
 .dia-chip.descanso b { color: var(--txt-3); }
 .dia-chip.hoy:not(.activo) { border-color: var(--acc); }
 
