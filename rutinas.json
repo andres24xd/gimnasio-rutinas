@@ -1,0 +1,411 @@
+{
+  "version": 1,
+  "descripcion": "Rutinas semanales de Andres y Faylith. Los ejercicios se definen una vez en 'ejercicios' y cada dia los referencia por id, con sobrescritura puntual cuando cambian series, reps o descanso.",
+  "config": {
+    "incremento": 1.25,
+    "incrementosPosibles": [1, 1.25, 1.5, 2, 2.5, 5],
+    "descargaSemanas": 7,
+    "descargaMin": 6,
+    "descargaMax": 8
+  },
+  "ejercicios": {
+    "press-pecho-maquina": {
+      "nombre": "Press de pecho en máquina",
+      "musculo": "Pecho",
+      "db": "Leverage_Chest_Press",
+      "alt": "Press con mancuernas en banco plano",
+      "nota": "Espalda pegada al respaldo, manijas a la altura del pecho sin despegar los hombros; empuja sin bloquear los codos."
+    },
+    "jalon-ancho": {
+      "nombre": "Jalón al pecho agarre ancho",
+      "musculo": "Espalda (dorsales)",
+      "db": "Wide-Grip_Lat_Pulldown",
+      "alt": "Dominadas asistidas",
+      "nota": "Tira llevando los codos hacia abajo y atrás, pecho arriba; no balancees el torso."
+    },
+    "press-inclinado-maquina": {
+      "nombre": "Press inclinado en máquina",
+      "musculo": "Pecho",
+      "db": "Leverage_Incline_Chest_Press",
+      "alt": "Flexiones con pies elevados",
+      "nota": "Bancada a 30-45°, baja controlado hasta sentir el estiramiento sin despegar los hombros del respaldo."
+    },
+    "remo-polea-ancho": {
+      "nombre": "Remo sentado en polea agarre ancho",
+      "musculo": "Espalda (dorsales)",
+      "db": "Seated_Cable_Rows",
+      "alt": "Remo con barra inclinado",
+      "nota": "Pecho abierto y espalda recta; saca los codos hacia atrás sin encoger los hombros.",
+      "aviso": "free-exercise-db no tiene la variante de agarre ancho; la animación es el remo sentado en polea estándar."
+    },
+    "press-hombro-maquina": {
+      "nombre": "Press de hombro en máquina",
+      "musculo": "Hombros",
+      "db": "Leverage_Shoulder_Press",
+      "alt": "Press sentado con mancuernas",
+      "nota": "Empuja sin arquear la zona lumbar y sin subir los hombros hasta las orejas."
+    },
+    "elevaciones-laterales-maquina": {
+      "nombre": "Elevaciones laterales en máquina",
+      "musculo": "Hombros (deltoides laterales)",
+      "db": "Side_Lateral_Raise",
+      "alt": "Con mancuernas",
+      "nota": "Sube hasta la altura del hombro con los codos ligeramente flexionados; baja lento, sin impulso.",
+      "aviso": "No hay elevaciones laterales en máquina en free-exercise-db; la animación es con mancuernas (variante que ya es tu alternativa)."
+    },
+    "ext-triceps-polea": {
+      "nombre": "Extensión de tríceps en polea",
+      "musculo": "Tríceps",
+      "db": "Triceps_Pushdown",
+      "alt": "Fondos en banco",
+      "nota": "Codos pegados al cuerpo: solo se mueve el antebrazo, sin que suban los hombros."
+    },
+    "curl-predicador": {
+      "nombre": "Curl en máquina predicador",
+      "musculo": "Bíceps",
+      "db": "Machine_Preacher_Curls",
+      "alt": "Curl con barra EZ",
+      "nota": "Apoya bien los antebrazos, baja hasta estirar y sube sin mover los hombros."
+    },
+    "prensa-pierna": {
+      "nombre": "Prensa de pierna",
+      "musculo": "Cuádriceps",
+      "db": "Leg_Press",
+      "alt": null,
+      "nota": "Pies a la anchura de los hombros, baja hasta 90° sin despegar la espalda del respaldo."
+    },
+    "sentadilla-hack": {
+      "nombre": "Sentadilla hack",
+      "musculo": "Cuádriceps",
+      "db": "Hack_Squat",
+      "alt": null,
+      "nota": "Espalda pegada al respaldo, pies altos en la plataforma; baja controlado sin levantar los talones."
+    },
+    "ext-cuadriceps": {
+      "nombre": "Extensión de cuádriceps",
+      "musculo": "Cuádriceps",
+      "db": "Leg_Extensions",
+      "alt": null,
+      "nota": "Baja lento hasta 90° y sube sin bloquear las rodillas."
+    },
+    "curl-femoral-tumbado": {
+      "nombre": "Curl femoral tumbado",
+      "musculo": "Isquiosurales",
+      "db": "Lying_Leg_Curls",
+      "alt": null,
+      "nota": "Baja lento hasta casi estirar y sube sin despegar las caderas del banco."
+    },
+    "adductores": {
+      "nombre": "Aductores en máquina",
+      "musculo": "Aductores",
+      "db": "Thigh_Adductor",
+      "alt": null,
+      "nota": "Ajusta la máquina para que las rodillas queden alineadas; junta lento y sin impulso."
+    },
+    "abductores": {
+      "nombre": "Abductores en máquina",
+      "musculo": "Abductores",
+      "db": "Thigh_Abductor",
+      "alt": null,
+      "nota": "Espalda pegada al respaldo, empuja hacia afuera sin inclinar el torso."
+    },
+    "pantorrillas": {
+      "nombre": "Elevación de pantorrillas",
+      "musculo": "Gemelos",
+      "db": "Standing_Calf_Raises",
+      "alt": null,
+      "nota": "Sube hasta la punta, pausa 1 segundo y baja lento sin rebotar."
+    },
+    "crunch-polea": {
+      "nombre": "Crunch en polea",
+      "musculo": "Abdomen",
+      "db": "Cable_Crunch",
+      "alt": null,
+      "nota": "Redondea la columna llevando el codo hacia la rodilla; no tires con los brazos."
+    },
+    "elevacion-piernas": {
+      "nombre": "Elevación de piernas",
+      "musculo": "Abdomen",
+      "db": "Flat_Bench_Lying_Leg_Raise",
+      "alt": null,
+      "nota": "Zona lumbar pegada al banco; baja las piernas lento sin que se arquee la espalda.",
+      "aviso": "No hay elevación de piernas en el suelo en free-exercise-db; la animación es en banco plano (mismo movimiento)."
+    },
+    "plancha": {
+      "nombre": "Plancha",
+      "musculo": "Abdomen (core)",
+      "db": "Plank",
+      "alt": null,
+      "nota": "Cuerpo recto de cabeza a talones, abdomen apretado y glúteos activos; no dejes caer la cadera.",
+      "unidad": "seg"
+    },
+    "face-pull": {
+      "nombre": "Face pull",
+      "musculo": "Hombros (deltoides posteriores)",
+      "db": "Face_Pull",
+      "alt": null,
+      "nota": "Tira hacia la frente con los codos altos y gira las manos hacia atrás; controla el regreso."
+    },
+    "pullover-cuerda": {
+      "nombre": "Pullover en polea con cuerda",
+      "musculo": "Espalda (dorsales)",
+      "db": "Rope_Straight-Arm_Pulldown",
+      "alt": null,
+      "nota": "Brazos casi rectos: tiras con los dorsales sin flexionar los codos.",
+      "aviso": "No hay pullover en polea en free-exercise-db; la animación es el jalón de brazo recto con cuerda, que es el mismo movimiento."
+    },
+    "curl-muneca": {
+      "nombre": "Curl de muñeca",
+      "musculo": "Antebrazos",
+      "db": "Cable_Wrist_Curl",
+      "alt": null,
+      "nota": "Antebrazos apoyados, mueve solo la muñeca sin balancear el cuerpo.",
+      "aviso": "No hay curl de muñeca genérico en free-exercise-db; la animación es el de polea baja."
+    },
+    "press-triceps-maquina": {
+      "nombre": "Press de tríceps en máquina",
+      "musculo": "Tríceps",
+      "db": "Dip_Machine",
+      "alt": null,
+      "nota": "Hombros abajo, empuja sin dejar que suban los codos, con recorrido completo.",
+      "aviso": "No hay press de tríceps en máquina en free-exercise-db; la animación es la máquina de fondos (dip machine), el mismo ejercicio."
+    },
+    "ext-triceps-cuerda": {
+      "nombre": "Extensión de tríceps en polea con cuerda",
+      "musculo": "Tríceps",
+      "db": "Triceps_Pushdown_-_Rope_Attachment",
+      "alt": null,
+      "nota": "Codos fijos, separa las puntas de la cuerda al bajar y vuelve controlado."
+    },
+    "curl-polea-baja": {
+      "nombre": "Curl en polea baja",
+      "musculo": "Bíceps",
+      "db": "Standing_Biceps_Cable_Curl",
+      "alt": null,
+      "nota": "Codos pegados al costado, sube sin balancear el torso."
+    },
+    "elevacion-piernas-suelo": {
+      "nombre": "Elevación de piernas tumbado en el suelo",
+      "musculo": "Abdomen",
+      "db": "Flat_Bench_Lying_Leg_Raise",
+      "alt": null,
+      "nota": "Zona lumbar pegada al suelo; baja las piernas lento sin arquear la espalda.",
+      "aviso": "No hay elevación de piernas en el suelo en free-exercise-db; la animación es en banco plano (mismo movimiento)."
+    },
+    "hip-thrust": {
+      "nombre": "Hip thrust",
+      "musculo": "Glúteos",
+      "db": "Barbell_Hip_Thrust",
+      "alt": null,
+      "nota": "Barra sobre la cadera, sube apretando el glúteo 1 segundo sin arquear la espalda."
+    },
+    "peso-muerto-rumano": {
+      "nombre": "Peso muerto rumano",
+      "musculo": "Isquiosurales",
+      "db": "Romanian_Deadlift",
+      "alt": null,
+      "nota": "Rodillas blandas, caderas hacia atrás y espalda recta; baja hasta sentir el estiramiento."
+    },
+    "sentadilla-hack-un-pie": {
+      "nombre": "Sentadilla hack a un pie enfocada en glúteo (un solo pie, alto y centrado en la plataforma)",
+      "musculo": "Glúteos",
+      "db": "Hack_Squat",
+      "alt": null,
+      "nota": "hacer con un solo pie, alto y centrado",
+      "destacada": true,
+      "notaExtra": "Baja lento y sube empujando con el talón; el otro pie queda apoyado atrás o colgado, sin cargar peso.",
+      "aviso": "No hay sentadilla hack a un pie en free-exercise-db: se muestra la animación de la sentadilla hack (2 piernas) con la nota visible de hacerla con un solo pie."
+    },
+    "patada-gluteo-polea": {
+      "nombre": "Patada de glúteo en polea",
+      "musculo": "Glúteos",
+      "db": "One-Legged_Cable_Kickback",
+      "alt": null,
+      "nota": "Torso estable, patada hacia atrás y arriba sin arquear la espalda; regreso lento."
+    },
+    "remo-polea-codos45": {
+      "nombre": "Remo sentado en polea, codos abiertos unos 45°",
+      "musculo": "Espalda",
+      "db": "Seated_Cable_Rows",
+      "alt": null,
+      "nota": "Codos abiertos a unos 45°, saca el pecho y no encogas los hombros."
+    },
+    "jalon-supino": {
+      "nombre": "Jalón al pecho agarre supino, ancho de hombros",
+      "musculo": "Espalda (dorsales)",
+      "db": "Underhand_Cable_Pulldowns",
+      "alt": null,
+      "nota": "Agarre supino al ancho de hombros; tira llevando el pecho a la barra."
+    },
+    "pajaros-maquina": {
+      "nombre": "Pájaros en máquina",
+      "musculo": "Hombros (deltoides posteriores)",
+      "db": "Reverse_Flyes",
+      "alt": null,
+      "nota": "Pecho apoyado, abre los brazos con codos ligeramente flexionados y aprieta arriba.",
+      "aviso": "No hay pájaros en máquina (reverse pec deck) en free-exercise-db; la animación es el pájaro con mancuernas."
+    },
+    "zancada-estatica": {
+      "nombre": "Zancada estática",
+      "musculo": "Cuádriceps",
+      "db": "Split_Squats",
+      "alt": null,
+      "nota": "Pierna delantera hasta 90°, tronco erguido y rodilla sin pasar la punta del pie."
+    },
+    "curl-femoral-sentado": {
+      "nombre": "Curl femoral sentado",
+      "musculo": "Isquiosurales",
+      "db": "Seated_Leg_Curl",
+      "alt": null,
+      "nota": "Baja lento y sube apretando; no levantes la cadera del asiento."
+    },
+    "dead-bug": {
+      "nombre": "Dead bug",
+      "musculo": "Abdomen",
+      "db": "Dead_Bug",
+      "alt": null,
+      "nota": "Lumbar pegada al suelo, extiende brazo y pierna opuestos lento; exhala al estirar."
+    },
+    "curl-alterno": {
+      "nombre": "Curl alterno con mancuernas",
+      "musculo": "Bíceps",
+      "db": "Dumbbell_Alternate_Bicep_Curl",
+      "alt": null,
+      "nota": "Codos fijos, sube una mancuerna sin balancear el torso y baja lento."
+    },
+    "curl-martillo": {
+      "nombre": "Curl martillo",
+      "musculo": "Bíceps",
+      "db": "Hammer_Curls",
+      "alt": null,
+      "nota": "Palmas enfrentadas, sube sin girar la muñeca ni mover los codos."
+    },
+    "pull-through": {
+      "nombre": "Pull through en polea",
+      "musculo": "Glúteos",
+      "db": "Pull_Through",
+      "alt": null,
+      "nota": "Caderas hacia atrás y espalda recta; sube apretando el glúteo sin arquear la lumbar."
+    }
+  },
+  "usuarios": {
+    "andres": {
+      "nombre": "Andres",
+      "dias": {
+        "lunes": {
+          "titulo": "tren superior",
+          "ejercicios": [
+            { "ej": "press-pecho-maquina", "series": 4, "reps": "8-10", "descanso": "2-3 min" },
+            { "ej": "jalon-ancho", "series": 3, "reps": "8-10", "descanso": "2 min" },
+            { "ej": "press-inclinado-maquina", "series": 3, "reps": "8-10", "descanso": "2 min" },
+            { "ej": "remo-polea-ancho", "series": 3, "reps": "8-10", "descanso": "2 min" },
+            { "ej": "press-hombro-maquina", "series": 3, "reps": "8-10", "descanso": "2 min" },
+            { "ej": "elevaciones-laterales-maquina", "series": 3, "reps": "12-15", "descanso": "60-90 s" },
+            { "ej": "ext-triceps-polea", "series": 3, "reps": "10-12", "descanso": "60-90 s" },
+            { "ej": "curl-predicador", "series": 3, "reps": "10-12", "descanso": "60-90 s" }
+          ]
+        },
+        "martes": {
+          "titulo": "tren inferior",
+          "ejercicios": [
+            { "ej": "prensa-pierna", "series": 4, "reps": "8-10", "descanso": "2-3 min" },
+            { "ej": "sentadilla-hack", "series": 3, "reps": "8-10", "descanso": "2 min" },
+            { "ej": "ext-cuadriceps", "series": 3, "reps": "12-15", "descanso": "60-90 s" },
+            { "ej": "curl-femoral-tumbado", "series": 3, "reps": "10-12", "descanso": "60-90 s" },
+            { "ej": "adductores", "series": 3, "reps": "12-15", "descanso": "60-90 s" },
+            { "ej": "abductores", "series": 2, "reps": "12-15", "descanso": "60 s" },
+            { "ej": "pantorrillas", "series": 4, "reps": "10-15", "descanso": "60 s" }
+          ]
+        },
+        "miercoles": {
+          "titulo": "abdomen y complemento",
+          "ejercicios": [
+            { "ej": "crunch-polea", "series": 3, "reps": "12-15", "descanso": "60 s" },
+            { "ej": "elevacion-piernas", "series": 3, "reps": "10-12", "descanso": "60 s" },
+            { "ej": "plancha", "series": 3, "reps": "30-45 s", "descanso": "60 s" },
+            { "ej": "face-pull", "series": 3, "reps": "12-15", "descanso": "60 s" },
+            { "ej": "pullover-cuerda", "series": 3, "reps": "12-15", "descanso": "60 s" },
+            { "ej": "curl-muneca", "series": 3, "reps": "12-15", "descanso": "60 s" }
+          ]
+        },
+        "jueves": {
+          "titulo": "brazos, pecho ligero y abdomen",
+          "ejercicios": [
+            { "ej": "press-inclinado-maquina", "nombre": "Press inclinado en máquina (ligero)", "series": 3, "reps": "10", "descanso": "2 min" },
+            { "ej": "press-triceps-maquina", "series": 4, "reps": "8-10", "descanso": "2 min" },
+            { "ej": "curl-predicador", "series": 3, "reps": "8-10", "descanso": "90 s" },
+            { "ej": "ext-triceps-cuerda", "series": 3, "reps": "12-15", "descanso": "60-90 s" },
+            { "ej": "curl-polea-baja", "series": 3, "reps": "12-15", "descanso": "60-90 s" },
+            { "ej": "crunch-polea", "series": 3, "reps": "12-15", "descanso": "60 s" },
+            { "ej": "elevacion-piernas-suelo", "series": 3, "reps": "10-12", "descanso": "60 s" }
+          ]
+        },
+        "viernes": {
+          "titulo": "glúteos",
+          "ejercicios": [
+            { "ej": "hip-thrust", "series": 4, "reps": "8-10", "descanso": "2 min" },
+            { "ej": "peso-muerto-rumano", "series": 3, "reps": "8-10", "descanso": "2 min" },
+            { "ej": "sentadilla-hack-un-pie", "series": 3, "reps": "8-10 por pierna", "descanso": "90 s" },
+            { "ej": "patada-gluteo-polea", "series": 2, "reps": "12-15", "descanso": "60 s" },
+            { "ej": "abductores", "series": 3, "reps": "15-20", "descanso": "60 s" }
+          ]
+        }
+      }
+    },
+    "faylith": {
+      "nombre": "Faylith",
+      "dias": {
+        "lunes": {
+          "titulo": "tren superior",
+          "ejercicios": [
+            { "ej": "remo-polea-codos45", "series": 3, "reps": "10-12", "descanso": "90 s" },
+            { "ej": "jalon-supino", "series": 2, "reps": "12", "descanso": "90 s" },
+            { "ej": "face-pull", "series": 3, "reps": "12-15", "descanso": "60 s" },
+            { "ej": "pajaros-maquina", "series": 3, "reps": "12-15", "descanso": "60 s" },
+            { "ej": "ext-triceps-cuerda", "series": 3, "reps": "12-15", "descanso": "60 s" }
+          ]
+        },
+        "martes": {
+          "titulo": "femorales y glúteo",
+          "ejercicios": [
+            { "ej": "peso-muerto-rumano", "series": 4, "reps": "8-10", "descanso": "2 min" },
+            { "ej": "zancada-estatica", "series": 3, "reps": "10 por pierna", "descanso": "90 s" },
+            { "ej": "curl-femoral-tumbado", "series": 3, "reps": "10-12", "descanso": "60-90 s" },
+            { "ej": "curl-femoral-sentado", "series": 2, "reps": "12-15", "descanso": "60 s" },
+            { "ej": "pantorrillas", "series": 3, "reps": "12-15", "descanso": "60 s" }
+          ]
+        },
+        "miercoles": {
+          "titulo": "abdomen y bíceps",
+          "ejercicios": [
+            { "ej": "crunch-polea", "series": 3, "reps": "12-15", "descanso": "60 s" },
+            { "ej": "elevacion-piernas", "series": 3, "reps": "10-12", "descanso": "60 s" },
+            { "ej": "plancha", "series": 3, "reps": "30-45 s", "descanso": "60 s" },
+            { "ej": "dead-bug", "series": 3, "reps": "10 por lado", "descanso": "60 s" },
+            { "ej": "curl-alterno", "series": 3, "reps": "10-12", "descanso": "60 s" },
+            { "ej": "curl-martillo", "series": 3, "reps": "10-12", "descanso": "60 s" }
+          ]
+        },
+        "jueves": {
+          "titulo": "cuádriceps",
+          "ejercicios": [
+            { "ej": "sentadilla-hack", "series": 4, "reps": "8-10", "descanso": "2 min" },
+            { "ej": "prensa-pierna", "series": 3, "reps": "10-12", "descanso": "2 min" },
+            { "ej": "ext-cuadriceps", "series": 3, "reps": "12-15", "descanso": "60-90 s" },
+            { "ej": "adductores", "series": 3, "reps": "12-15", "descanso": "60 s" }
+          ]
+        },
+        "viernes": {
+          "titulo": "glúteos",
+          "ejercicios": [
+            { "ej": "hip-thrust", "series": 4, "reps": "8-12", "descanso": "2 min" },
+            { "ej": "sentadilla-hack-un-pie", "series": 3, "reps": "8-10 por pierna", "descanso": "90 s" },
+            { "ej": "patada-gluteo-polea", "series": 3, "reps": "12-15", "descanso": "60 s" },
+            { "ej": "abductores", "series": 3, "reps": "15-20", "descanso": "60 s" },
+            { "ej": "pull-through", "series": 3, "reps": "12-15", "descanso": "60-90 s" }
+          ]
+        }
+      }
+    }
+  }
+}
