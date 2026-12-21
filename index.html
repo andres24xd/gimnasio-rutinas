@@ -14,7 +14,56 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
-<link rel="stylesheet" href="css/styles.css">
+<link rel="stylesheet" href="css/styles.v8.css">
+<script>
+/* Actualización automática de la PWA: al detectar una versión nueva, toma el control y recarga una vez. */
+(function () {
+  if (!('serviceWorker' in navigator)) return;
+  var habiaControl = !!navigator.serviceWorker.controller;
+  var recargando = false;
+  function activarSiEspera(reg) {
+    if (reg && reg.waiting) reg.waiting.postMessage({ type: 'SKIP_WAITING' });
+  }
+  function vigilar(reg) {
+    if (!reg) return;
+    activarSiEspera(reg);
+    // Un SW que termina de instalarse después de cargar la página también se activa.
+    reg.addEventListener('updatefound', function () {
+      var nuevo = reg.installing;
+      if (!nuevo) return;
+      nuevo.addEventListener('statechange', function () {
+        if (nuevo.state === 'installed' && navigator.serviceWorker.controller) {
+          nuevo.postMessage({ type: 'SKIP_WAITING' });
+        }
+      });
+    });
+  }
+  navigator.serviceWorker.addEventListener('controllerchange', function () {
+    if (!habiaControl || recargando) return;
+    recargando = true;
+    location.reload();
+  });
+  window.__actualizarApp = function () {
+    return navigator.serviceWorker.getRegistration().then(function (reg) {
+      if (!reg) return navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).then(vigilar);
+      vigilar(reg);
+      return reg.update().then(function () { activarSiEspera(reg); });
+    }).catch(function () {});
+  };
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).then(function (reg) {
+      vigilar(reg);
+      return reg.update().then(function () { activarSiEspera(reg); });
+    }).catch(function () {});
+  });
+  document.addEventListener('visibilitychange', function () {
+    if (document.visibilityState === 'visible') window.__actualizarApp();
+  });
+  window.addEventListener('pageshow', function (ev) {
+    if (ev.persisted) window.__actualizarApp();
+  });
+})();
+</script>
 </head>
 <body>
 
@@ -112,6 +161,6 @@
 <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
 <input type="file" id="archivo-importar" accept="application/json,.json" hidden>
 
-<script src="js/app.js"></script>
+<script src="js/app.v8.js"></script>
 </body>
 </html>

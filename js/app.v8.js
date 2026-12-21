@@ -14,6 +14,7 @@
   const DESCANSO = ['sabado', 'domingo'];
   const K_USUARIO = 'gimnasio.usuario';
   const K_RUTINAS = 'gimnasio.rutinas.v1';
+  const APP_VERSION = 'v8';
   const kDatos = (u) => 'gimnasio.datos.' + u;
   // Nombres de ids retirados del catálogo, para mostrar historial viejo sin romper
   const NOMBRES_VIEJOS = {
@@ -779,7 +780,11 @@
       '<div class="acciones"><button class="btn btn-ancho btn-primario" type="button" data-exportar>⬇ Exportar datos</button>' +
       '<button class="btn btn-ancho" type="button" data-importar>⬆ Importar respaldo</button></div></div>' +
 
+      '<div class="bloque"><h3>Versión de la app</h3><p>Si la app se ve desactualizada, fuerza la actualización: borra la caché vieja y vuelve a cargar la última versión publicada. Tus datos no se borran.</p>' +
+      '<div class="acciones"><button class="btn btn-ancho" type="button" data-actualizar>↻ Buscar actualización</button></div></div>' +
+
       '<div class="bloque"><h3>Esta copia</h3>' +
+      '<div class="dato-linea"><span>Versión</span><b>' + APP_VERSION + '</b></div>' +
       '<div class="dato-linea"><span>Entrenos guardados</span><b>' + nSesiones + '</b></div>' +
       '<div class="dato-linea"><span>Ejercicios en la rutina</span><b>' + listaEjerciciosUnicos().length + '</b></div>' +
       '<div class="dato-linea"><span>Tamaño de los datos</span><b>' + (bytes / 1024).toFixed(1) + ' kB</b></div>' +
@@ -788,6 +793,27 @@
       '<div class="bloque"><h3>Zona peligrosa</h3><p>Borra el historial, los pesos y las sugerencias de este usuario.</p>' +
       '<div class="acciones"><button class="btn btn-ancho btn-peligro" type="button" data-borrar>Borrar datos de ' + esc(rutinas.usuarios[usuario].nombre) + '</button></div></div>';
     refrescarVista = pintarAjustes;
+  }
+
+  /* ---------------- actualización forzada ---------------- */
+  function actualizarApp() {
+    toast('Buscando actualización…');
+    const destino = location.pathname + '?v=' + Date.now();
+    setTimeout(async () => {
+      try {
+        if ('serviceWorker' in navigator) {
+          const regs = await navigator.serviceWorker.getRegistrations();
+          await Promise.all(regs.map((r) => r.unregister()));
+        }
+      } catch (e) {}
+      try {
+        if (window.caches) {
+          const claves = await caches.keys();
+          await Promise.all(claves.map((k) => caches.delete(k)));
+        }
+      } catch (e) {}
+      location.replace(destino);
+    }, 350);
   }
 
   /* ---------------- exportar / importar ---------------- */
@@ -917,6 +943,7 @@
       if (desc) { datos.ajustes.descargaSemanas = Number(desc.dataset.desc); guardar(); pintarAjustes(); toast('Descarga cada ' + desc.dataset.desc + ' semanas'); return; }
       if (t.closest('[data-exportar]')) { exportar(); return; }
       if (t.closest('[data-importar]')) { $('#archivo-importar').click(); return; }
+      if (t.closest('[data-actualizar]')) { actualizarApp(); return; }
       if (t.closest('[data-cambiar-usuario]')) { usuario = null; localStorage.removeItem(K_USUARIO); render(); return; }
       if (t.closest('[data-borrar]')) {
         if (confirm('Se borran TODOS los datos de ' + rutinas.usuarios[usuario].nombre + ' en este dispositivo. ¿Seguro?')) {
@@ -1065,10 +1092,6 @@
       diaSel = DIAS[new Date().getDay()];
     }
     render();
-
-    if ('serviceWorker' in navigator && location.protocol.indexOf('http') === 0) {
-      navigator.serviceWorker.register('sw.js').catch(() => {});
-    }
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', iniciar);

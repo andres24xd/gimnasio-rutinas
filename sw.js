@@ -1,9 +1,12 @@
 /* Service Worker: la app funciona sin internet */
-const CACHE = 'gimnasio-v7';
+const VERSION = '8';
+const CACHE = 'gimnasio-v' + VERSION;
+/* Los nombres de CSS y JS llevan la versión: así una caché vieja del celular
+   no puede devolver los archivos viejos cuando se publica una versión nueva. */
 const SHELL = [
   'index.html',
-  'css/styles.css',
-  'js/app.js',
+  'css/styles.v8.css',
+  'js/app.v8.js',
   'rutinas.json',
   'manifest.webmanifest',
   'fonts/manrope-latin.woff2',
@@ -30,17 +33,39 @@ function imagenesDeRutinas(texto) {
   }
 }
 
+/* Precarga las fotos en segundo plano, de a 6 para no saturar la red del celular. */
+async function precacheImagenes(texto) {
+  try {
+    const cache = await caches.open(CACHE);
+    const urls = imagenesDeRutinas(texto);
+    for (let i = 0; i < urls.length; i += 6) {
+      await Promise.all(urls.slice(i, i + 6).map(async (u) => {
+        try {
+          if (await cache.match(u)) return;
+          const res = await fetch(u);
+          if (res && res.ok) await cache.put(u, res);
+        } catch (e) { /* se guardará al usarla */ }
+      }));
+    }
+  } catch (e) { /* sin red: se guardan al usarlas */ }
+}
+
 self.addEventListener('install', (ev) => {
   ev.waitUntil((async () => {
     const cache = await caches.open(CACHE);
-    await Promise.all(SHELL.map((u) => cache.add(u).catch(() => {})));
+    // 'reload' ignora la caché HTTP del navegador: así la versión nueva queda completa.
+    await Promise.all(SHELL.map(async (u) => {
+      try {
+        const res = await fetch(new Request(u, { cache: 'reload' }));
+        if (res && res.ok) await cache.put(u, res);
+      } catch (e) { /* se reintenta en la próxima visita */ }
+    }));
     try {
-      const resp = await fetch('rutinas.json');
+      const resp = await fetch('rutinas.json', { cache: 'no-store' });
       const texto = await resp.text();
       await cache.put('rutinas.json', new Response(texto, { headers: { 'Content-Type': 'application/json' } }));
-      const imgs = imagenesDeRutinas(texto);
-      await Promise.all(imgs.map((u) => cache.add(u).catch(() => {})));
     } catch (e) { /* sin red: el shell ya quedó cacheado */ }
+    // Activar enseguida: las fotos pesadas no demoran la actualización de la app.
     await self.skipWaiting();
   })());
 });
@@ -51,6 +76,18 @@ self.addEventListener('activate', (ev) => {
     await Promise.all(claves.filter((c) => c !== CACHE).map((c) => caches.delete(c)));
     await self.clients.claim();
   })());
+  // Precarga de fotos en segundo plano, sin bloquear la activación.
+  (async () => {
+    try {
+      const cache = await caches.open(CACHE);
+      const resp = await cache.match('rutinas.json');
+      if (resp) await precacheImagenes(await resp.text());
+    } catch (e) { /* sin red: se guardan al usarlas */ }
+  })();
+});
+
+self.addEventListener('message', (ev) => {
+  if (ev.data && ev.data.type === 'SKIP_WAITING') self.skipWaiting();
 });
 
 self.addEventListener('fetch', (ev) => {
@@ -62,12 +99,30 @@ self.addEventListener('fetch', (ev) => {
   if (req.mode === 'navigate') {
     ev.respondWith((async () => {
       try {
-        const red = await fetch(req);
+        const red = await fetch(req, { cache: 'no-store' });
         const cache = await caches.open(CACHE);
         cache.put('index.html', red.clone());
         return red;
       } catch (e) {
         return (await caches.match('index.html')) || Response.error();
+      }
+    })());
+    return;
+  }
+
+  // Rutina: primero red, para que un cambio de rutina se vea al abrir la app.
+  if (url.pathname.endsWith('/rutinas.json')) {
+    ev.respondWith((async () => {
+      const cache = await caches.open(CACHE);
+      try {
+        const red = await fetch(req, { cache: 'no-store' });
+        if (red && red.ok) {
+          const texto = await red.clone().text();
+          await cache.put('rutinas.json', new Response(texto, { headers: { 'Content-Type': 'application/json' } }));
+        }
+        return red;
+      } catch (e) {
+        return (await cache.match('rutinas.json')) || Response.error();
       }
     })());
     return;
