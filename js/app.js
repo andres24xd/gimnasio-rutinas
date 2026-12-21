@@ -391,7 +391,10 @@
 
   /* ---------------- cabecera y barra de días ---------------- */
   function pintarCabecera() {
-    $('#usuario-nombre').textContent = rutinas.usuarios[usuario].nombre;
+    const nombre = rutinas.usuarios[usuario].nombre;
+    $('#usuario-nombre').textContent = nombre;
+    $('#usuario-inicial').textContent = nombre.charAt(0).toUpperCase();
+    document.body.dataset.usuario = usuario;
     const dia = diaSel;
     $('#dia-titulo').textContent = LARGO[dia];
     const d = rutinas.usuarios[usuario].dias[dia];
@@ -430,17 +433,27 @@
       if (e.completo) completos++;
     });
     const pct = tot ? Math.round((hechas / tot) * 100) : 0;
-    return '<div class="resumen-dia">' +
-      '<div class="fila"><span>Ejercicios completos</span><b>' + completos + ' de ' + lista.length + '</b></div>' +
-      '<div class="fila"><span>Series hechas</span><b>' + hechas + ' de ' + tot + '</b></div>' +
-      '<div class="fila"><span>Fecha</span><b>' + fechaLarga(sesion.fecha) + '</b></div>' +
+    return '<section class="resumen-dia">' +
+      '<div class="resumen-cab">' +
+        '<div class="resumen-info">' +
+          '<span class="eyebrow">Resumen de hoy</span>' +
+          '<div class="resumen-titulo"><b data-res-completos>' + completos + ' de ' + lista.length + '</b><span>ejercicios</span></div>' +
+          '<div class="resumen-sub" data-res-series>' + hechas + ' de ' + tot + ' series · ' + fechaLarga(sesion.fecha) + '</div>' +
+        '</div>' +
+        '<div class="resumen-aro" style="--p:' + pct + '"><span><b data-res-pct>' + pct + '</b><small>%</small></span></div>' +
+      '</div>' +
       '<div class="progreso-grande"><i style="width:' + pct + '%"></i></div>' +
+      '<div class="rapidos">' +
+        '<span class="rapidos-tit">Descanso rápido</span>' +
+        '<div class="rapidos-chips">' +
+          [60, 90, 120, 180].map((s) => {
+            const m = Math.floor(s / 60), r = s % 60;
+            return '<button type="button" data-temp="' + s + '">' + m + ':' + String(r).padStart(2, '0') + '</button>';
+          }).join('') +
+        '</div>' +
+        '<button class="btn-plancha" type="button" data-plancha="45">⏱ Plancha · 45 s</button>' +
       '</div>' +
-      '<div class="seccion-titulo">Temporizadores rápidos</div>' +
-      '<div class="ex-acciones" style="grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:6px">' +
-      [60, 90, 120, 180].map((s) => '<button class="btn" type="button" data-temp="' + s + '">' + (s / 60).toString().replace('.', ',') + ' min</button>').join('') +
-      '</div>' +
-      '<button class="btn btn-ancho" type="button" data-plancha="45">⏱ Temporizador de plancha (45 s)</button>';
+      '</section>';
   }
 
   function htmlEjercicio(item, sesion) {
@@ -563,11 +576,17 @@
     });
     const resumen = $('.resumen-dia');
     if (resumen) {
-      const filas = resumen.querySelectorAll('.fila b');
-      if (filas[0]) filas[0].textContent = completos + ' de ' + lista.length;
-      if (filas[1]) filas[1].textContent = hechas + ' de ' + tot;
+      const pct = tot ? Math.round((hechas / tot) * 100) : 0;
+      const aro = resumen.querySelector('.resumen-aro');
+      if (aro) aro.style.setProperty('--p', pct);
+      const pctEl = resumen.querySelector('[data-res-pct]');
+      if (pctEl) pctEl.textContent = pct;
+      const compEl = resumen.querySelector('[data-res-completos]');
+      if (compEl) compEl.textContent = completos + ' de ' + lista.length;
+      const serEl = resumen.querySelector('[data-res-series]');
+      if (serEl) serEl.textContent = hechas + ' de ' + tot + ' series · ' + fechaLarga(sesion.fecha);
       const barra = resumen.querySelector('.progreso-grande i');
-      if (barra) barra.style.width = (tot ? Math.round((hechas / tot) * 100) : 0) + '%';
+      if (barra) barra.style.width = pct + '%';
     }
     pintarDias();
   }
@@ -602,9 +621,12 @@
     const pesos = pts.map((p) => p.peso), reps = pts.map((p) => p.reps);
     const escala = (arr) => {
       let mn = Math.min.apply(null, arr), mx = Math.max.apply(null, arr);
-      if (mn === mx) { mn -= 1; mx += 1; }
+      if (arr.length === 1 || mn === mx) {
+        const delta = Math.max(1, Math.abs(mx) * 0.15);
+        return [Math.max(0, mn - delta), mx + delta];
+      }
       const pad = (mx - mn) * 0.18;
-      return [mn - pad, mx + pad];
+      return [Math.max(0, mn - pad), mx + pad];
     };
     const [p0, p1] = escala(pesos);
     const [r0, r1] = escala(reps);
@@ -614,26 +636,26 @@
     let g = '';
     for (let i = 0; i <= 3; i++) {
       const y = pt + (ih / 3) * i;
-      g += '<line x1="' + pl + '" y1="' + y + '" x2="' + (W - pr) + '" y2="' + y + '" stroke="#262d3c" stroke-width="1"/>';
-      g += '<text x="' + (pl - 6) + '" y="' + (y + 4) + '" text-anchor="end" fill="#5b8cff" font-size="11">' + fmt(Math.round((p1 - ((p1 - p0) / 3) * i) * 10) / 10) + '</text>';
-      g += '<text x="' + (W - pr + 6) + '" y="' + (y + 4) + '" text-anchor="start" fill="#35c26a" font-size="11">' + fmt(Math.round((r1 - ((r1 - r0) / 3) * i) * 10) / 10) + '</text>';
+      g += '<line x1="' + pl + '" y1="' + y + '" x2="' + (W - pr) + '" y2="' + y + '" stroke="var(--line)" stroke-width="1"/>';
+      g += '<text x="' + (pl - 6) + '" y="' + (y + 4) + '" text-anchor="end" fill="var(--acc)" font-size="11">' + fmt(Math.round((p1 - ((p1 - p0) / 3) * i) * 10) / 10) + '</text>';
+      g += '<text x="' + (W - pr + 6) + '" y="' + (y + 4) + '" text-anchor="start" fill="var(--ok)" font-size="11">' + fmt(Math.round((r1 - ((r1 - r0) / 3) * i) * 10) / 10) + '</text>';
     }
     const pathP = pts.map((p, i) => (i ? 'L' : 'M') + X(i) + ' ' + Yp(p.peso)).join(' ');
     const pathR = pts.map((p, i) => (i ? 'L' : 'M') + X(i) + ' ' + Yr(p.reps)).join(' ');
     let dots = '';
     pts.forEach((p, i) => {
-      dots += '<circle cx="' + X(i) + '" cy="' + Yp(p.peso) + '" r="4" fill="#5b8cff" stroke="#0d0f14" stroke-width="2"/>';
-      dots += '<circle cx="' + X(i) + '" cy="' + Yr(p.reps) + '" r="3" fill="#35c26a" stroke="#0d0f14" stroke-width="2"/>';
+      dots += '<circle cx="' + X(i) + '" cy="' + Yp(p.peso) + '" r="4" fill="var(--acc)" stroke="var(--bg)" stroke-width="2"/>';
+      dots += '<circle cx="' + X(i) + '" cy="' + Yr(p.reps) + '" r="3" fill="var(--ok)" stroke="var(--bg)" stroke-width="2"/>';
     });
     let labels = '';
     const paso = Math.ceil(pts.length / 6);
     pts.forEach((p, i) => {
       if (i % paso !== 0 && i !== pts.length - 1) return;
-      labels += '<text x="' + X(i) + '" y="' + (H - 8) + '" text-anchor="middle" fill="#6c7689" font-size="11">' + fechaCorta(p.fecha) + '</text>';
+      labels += '<text x="' + X(i) + '" y="' + (H - 8) + '" text-anchor="middle" fill="var(--txt-3)" font-size="11">' + fechaCorta(p.fecha) + '</text>';
     });
     return '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Gráfica de avance">' + g +
-      '<path d="' + pathP + '" fill="none" stroke="#5b8cff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>' +
-      '<path d="' + pathR + '" fill="none" stroke="#35c26a" stroke-width="2" stroke-dasharray="5 4" stroke-linecap="round" stroke-linejoin="round"/>' +
+      '<path d="' + pathP + '" fill="none" stroke="var(--acc)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>' +
+      '<path d="' + pathR + '" fill="none" stroke="var(--ok)" stroke-width="2" stroke-dasharray="5 4" stroke-linecap="round" stroke-linejoin="round"/>' +
       dots + labels + '</svg>';
   }
 
@@ -659,7 +681,7 @@
         '<div class="stat"><b>' + (delta > 0 ? '+' : '') + fmt(delta) + '</b><span>vs. inicio (kg)</span></div>' +
         '</div>';
       html += '<div class="grafica">' + graficaSVG(pts) +
-        '<div class="leyenda"><span><i style="background:#5b8cff"></i>Peso (kg)</span><span><i style="background:#35c26a"></i>Mejores reps</span></div></div>';
+        '<div class="leyenda"><span><i style="background:var(--acc)"></i>Peso (kg)</span><span><i style="background:var(--ok)"></i>Mejores reps</span></div></div>';
       if (p.prox) {
         html += '<div class="sugerencia' + (p.prox.tipo === 'descarga' ? ' descarga' : '') + '">📈 <b>Próxima semana:</b> ' +
           (p.prox.tipo === 'descarga' ? 'semana de descarga → ' : '') + fmt(p.prox.peso) + ' kg × ' + p.prox.reps +
@@ -808,6 +830,7 @@
 
   /* ---------------- render ---------------- */
   function render() {
+    document.body.dataset.usuario = usuario || '';
     if (usuario) {
       pintarCabecera();
       if (vista === 'dia') pintarDia();

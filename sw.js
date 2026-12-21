@@ -1,11 +1,13 @@
 /* Service Worker: la app funciona sin internet */
-const CACHE = 'gimnasio-v4';
+const CACHE = 'gimnasio-v7';
 const SHELL = [
   'index.html',
   'css/styles.css',
   'js/app.js',
   'rutinas.json',
   'manifest.webmanifest',
+  'fonts/manrope-latin.woff2',
+  'fonts/sora-latin.woff2',
   'icons/icon-192.png',
   'icons/icon-512.png'
 ];

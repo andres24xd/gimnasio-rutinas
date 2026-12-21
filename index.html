@@ -3,12 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0d0f14">
+<meta name="theme-color" content="#08090c">
 <meta name="description" content="Rutinas de gimnasio de Andres y Faylith: ejercicios, series, temporizadores, progresión e historial.">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Gimnasio">
 <title>Rutinas de gimnasio</title>
+<link rel="preload" href="fonts/sora-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
@@ -19,14 +21,31 @@
 <!-- ============ Selector de usuario ============ -->
 <section id="pantalla-usuario" class="pantalla-usuario" hidden>
   <div class="sel-wrap">
-    <div class="sel-logo" aria-hidden="true">
-      <svg viewBox="0 0 64 64" width="72" height="72"><rect x="4" y="26" width="8" height="12" rx="2"/><rect x="52" y="26" width="8" height="12" rx="2"/><rect x="14" y="21" width="7" height="22" rx="2"/><rect x="43" y="21" width="7" height="22" rx="2"/><rect x="23" y="29" width="18" height="6" rx="3"/></svg>
+    <div class="sel-marca">
+      <div class="sel-logo" aria-hidden="true">
+        <svg viewBox="0 0 64 64" width="44" height="44"><rect x="4" y="26" width="8" height="12" rx="2"/><rect x="52" y="26" width="8" height="12" rx="2"/><rect x="14" y="21" width="7" height="22" rx="2"/><rect x="43" y="21" width="7" height="22" rx="2"/><rect x="23" y="29" width="18" height="6" rx="3"/></svg>
+      </div>
+      <span class="sel-kicker">Entrenamiento semanal</span>
     </div>
-    <h1 class="sel-titulo">¿Quién entrena hoy?</h1>
+    <h1 class="sel-titulo">¿Quién entrena <span>hoy?</span></h1>
     <p class="sel-sub">Cada uno tiene su rutina, sus pesos y su historial.</p>
     <div class="sel-opciones">
-      <button class="sel-btn" data-usuario="andres"><span class="sel-nombre">Andres</span><span class="sel-meta">5 días · tren superior, inferior, abdomen, brazos, glúteos</span></button>
-      <button class="sel-btn" data-usuario="faylith"><span class="sel-nombre">Faylith</span><span class="sel-meta">5 días · tren superior, femorales, abdomen, cuádriceps, glúteos</span></button>
+      <button class="sel-btn" data-usuario="andres" type="button">
+        <span class="sel-avatar" aria-hidden="true">A</span>
+        <span class="sel-texto">
+          <span class="sel-nombre">Andres</span>
+          <span class="sel-meta">5 días · tren superior ×2, tren inferior, abdomen, glúteos</span>
+        </span>
+        <span class="sel-flecha" aria-hidden="true">→</span>
+      </button>
+      <button class="sel-btn" data-usuario="faylith" type="button">
+        <span class="sel-avatar" aria-hidden="true">F</span>
+        <span class="sel-texto">
+          <span class="sel-nombre">Faylith</span>
+          <span class="sel-meta">5 días · glúteos y femorales, tren superior, abdomen, cuádriceps, glúteos</span>
+        </span>
+        <span class="sel-flecha" aria-hidden="true">→</span>
+      </button>
     </div>
   </div>
 </section>
@@ -36,15 +55,16 @@
 
   <header class="topbar">
     <button id="btn-usuario" class="chip-usuario" type="button" aria-label="Cambiar usuario">
+      <span id="usuario-inicial" class="chip-avatar" aria-hidden="true">—</span>
       <span id="usuario-nombre">—</span>
-      <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M7 10l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true"><path d="M7 10l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
     </button>
     <div class="topbar-titulo">
       <strong id="dia-titulo">—</strong>
       <span id="dia-subtitulo"></span>
     </div>
     <button id="btn-timer-top" class="icon-btn" type="button" aria-label="Temporizador">
-      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="13" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 9v4l2.5 2M9 2h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      <svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true"><circle cx="12" cy="13" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 9v4l2.5 2M9 2h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
       <span id="timer-dot" class="timer-dot" hidden></span>
     </button>
   </header>

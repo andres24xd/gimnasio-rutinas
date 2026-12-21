@@ -15,14 +15,21 @@ Sin backend: todo se guarda en `localStorage` del dispositivo y la app funciona 
 
 ```
 index.html          pantalla y contenedores
-css/styles.css      estilos (mobile-first, modo oscuro)
+css/styles.css      estilos (mobile-first, modo oscuro, tema azul/rosa por usuario)
 js/app.js           lógica: vistas, series, temporizadores, progresión, gráficas
 rutinas.json        TODAS las rutinas y el catálogo de ejercicios (acá se edita)
 sw.js               service worker (caché offline)
 manifest.webmanifest datos para instalarla como app
+fonts/              Manrope y Sora (woff2 self-hosted, subconjunto latin)
 img/ex/             animaciones (2 imágenes por ejercicio)
 icons/              iconos de la app
 ```
+
+## Aspecto
+
+- Tema oscuro con acento por usuario: **Andres** en azul y **Faylith** en rosa/coral.
+- Títulos en **Sora** y texto en **Manrope**, servidas localmente (funcionan offline).
+- Para cambiar un color de acento, editar las variables `--acc-rgb`, `--acc` y `--acc-2` en `css/styles.css`.
 
 ## Cómo editar las rutinas
 
