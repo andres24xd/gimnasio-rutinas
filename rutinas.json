@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "descripcion": "Rutinas semanales de Andres y Faylith. Los ejercicios se definen una vez en 'ejercicios' y cada dia los referencia por id, con sobrescritura puntual cuando cambian series, reps o descanso.",
   "config": {
     "incremento": 1.25,
@@ -104,20 +104,6 @@
       "alt": "Curl nórdico asistido con banda",
       "nota": "Baja lento hasta casi estirar y sube sin despegar las caderas del banco."
     },
-    "adductores": {
-      "nombre": "Aductores en máquina",
-      "musculo": "Aductores",
-      "db": "Thigh_Adductor",
-      "alt": "Zancada lateral con mancuerna",
-      "nota": "Ajusta la máquina para que las rodillas queden alineadas; junta lento y sin impulso."
-    },
-    "abductores": {
-      "nombre": "Abductores en máquina",
-      "musculo": "Abductores",
-      "db": "Thigh_Abductor",
-      "alt": "Abducción de cadera con banda elástica",
-      "nota": "Espalda pegada al respaldo, empuja hacia afuera sin inclinar el torso."
-    },
     "pantorrillas": {
       "nombre": "Elevación de pantorrillas",
       "musculo": "Gemelos",
@@ -133,12 +119,12 @@
       "nota": "Redondea la columna llevando el codo hacia la rodilla; no tires con los brazos."
     },
     "elevacion-piernas": {
-      "nombre": "Elevación de piernas",
+      "nombre": "Elevación de piernas tumbado en el suelo",
       "musculo": "Abdomen",
       "db": "Flat_Bench_Lying_Leg_Raise",
-      "alt": "Elevación de piernas tumbado en el suelo",
-      "nota": "Zona lumbar pegada al banco; baja las piernas lento sin que se arquee la espalda.",
-      "aviso": "No hay elevación de piernas en el suelo en free-exercise-db; la animación es en banco plano (mismo movimiento)."
+      "alt": "Elevación de rodillas tumbada",
+      "nota": "Zona lumbar pegada al suelo; baja las piernas lento sin arquear la espalda y súbelas sin impulso.",
+      "aviso": "No hay elevación de piernas en el suelo en free-exercise-db: la animación es en banco plano (mismo movimiento, hazlo tumbado en el suelo)."
     },
     "plancha": {
       "nombre": "Plancha",
@@ -200,14 +186,6 @@
       "alt": "Curl con mancuernas de pie",
       "nota": "Codos pegados al costado, sube sin balancear el torso."
     },
-    "elevacion-piernas-suelo": {
-      "nombre": "Elevación de piernas tumbado en el suelo",
-      "musculo": "Abdomen",
-      "db": "Flat_Bench_Lying_Leg_Raise",
-      "alt": "Elevación de piernas colgado en barra",
-      "nota": "Zona lumbar pegada al suelo; baja las piernas lento sin arquear la espalda.",
-      "aviso": "No hay elevación de piernas en el suelo en free-exercise-db; la animación es en banco plano (mismo movimiento)."
-    },
     "hip-thrust": {
       "nombre": "Hip thrust",
       "musculo": "Glúteos",
@@ -262,11 +240,12 @@
       "nota": "Pecho apoyado, abre los brazos con codos ligeramente flexionados y aprieta arriba."
     },
     "zancada-estatica": {
-      "nombre": "Zancada estática",
-      "musculo": "Cuádriceps",
-      "db": "Split_Squats",
+      "nombre": "Zancada estática con mancuernas",
+      "musculo": "Cuádriceps y glúteos",
+      "db": "Split_Squat_with_Dumbbells",
       "alt": "Zancada con mancuernas al paso",
-      "nota": "Pierna delantera hasta 90°, tronco erguido y rodilla sin pasar la punta del pie."
+      "nota": "Pie delantero firme y pie trasero atrás sin elevar: baja en línea recta hasta que la rodilla delantera quede a 90°, con el tronco erguido, y sube empujando con el talón.",
+      "pesoPor": "mancuerna"
     },
     "curl-femoral-sentado": {
       "nombre": "Curl femoral sentado",
@@ -291,7 +270,7 @@
       "pesoPor": "mancuerna"
     },
     "curl-martillo": {
-      "nombre": "Curl martillo",
+      "nombre": "Curl martillo con mancuernas",
       "musculo": "Bíceps",
       "db": "Hammer_Curls",
       "alt": "Curl martillo con banda elástica",
@@ -334,6 +313,109 @@
       "db": "Butt_Lift_Bridge",
       "alt": "Puente de glúteo a una pierna",
       "nota": "Tumbado boca arriba con rodillas flexionadas, sube la cadera apretando el glúteo 1 segundo sin arquear la espalda y baja lento."
+    },
+    "aperturas-inclinadas-mancuernas": {
+      "nombre": "Aperturas con mancuernas en banco inclinado",
+      "musculo": "Pecho",
+      "db": "Incline_Dumbbell_Flyes",
+      "alt": "Aperturas en polea",
+      "nota": "Banco a 30°, codos ligeramente flexionados y fijos: abre los brazos hasta sentir el estiramiento del pecho y cierra sin chocar las mancuernas.",
+      "pesoPor": "mancuerna"
+    },
+    "pantorrillas-prensa": {
+      "nombre": "Elevación de pantorrillas en prensa",
+      "musculo": "Gemelos",
+      "db": "Calf_Press_On_The_Leg_Press_Machine",
+      "alt": "Elevación de pantorrillas a una pierna con mancuerna",
+      "nota": "Apoya la punta de los pies en el borde de la plataforma con las piernas casi estiradas; sube hasta el tope, pausa 1 segundo y baja lento sin rebotar."
+    },
+    "plancha-lateral": {
+      "nombre": "Plancha lateral",
+      "musculo": "Abdomen (oblicuos)",
+      "db": "Side_Bridge",
+      "alt": "Plancha lateral con rodilla apoyada",
+      "nota": "Codo alineado con el hombro, cuerpo recto de la cabeza a los pies y cadera arriba; no dejes caer la cadera ni rotar el tronco.",
+      "unidad": "seg"
+    },
+    "encogimientos-trapecio": {
+      "nombre": "Encogimientos de trapecio con mancuernas",
+      "musculo": "Trapecio",
+      "db": "Dumbbell_Shrug",
+      "alt": "Encogimientos de trapecio en polea",
+      "nota": "Sube los hombros hacia las orejas sin flexionar los codos, pausa 1 segundo arriba y baja lento.",
+      "pesoPor": "mancuerna"
+    },
+    "extension-muneca": {
+      "nombre": "Extensión de muñeca",
+      "musculo": "Antebrazos",
+      "db": "Seated_Dumbbell_Palms-Down_Wrist_Curl",
+      "alt": "Extensión de muñeca con banda elástica",
+      "nota": "Antebrazos apoyados y palmas hacia abajo: mueve solo la muñeca hacia arriba y baja lento sin balancear el cuerpo.",
+      "aviso": "No hay extensión de muñeca en free-exercise-db: la animación es el curl de muñeca con agarre prono (palmas hacia abajo), el movimiento más cercano.",
+      "pesoPor": "mancuerna"
+    },
+    "sentadilla-goblet": {
+      "nombre": "Sentadilla goblet con mancuerna",
+      "musculo": "Cuádriceps y glúteos",
+      "db": "Goblet_Squat",
+      "alt": "Sentadilla con mancuernas a los lados",
+      "nota": "Sujeta la mancuerna vertical al pecho, espalda recta y rodillas siguiendo la punta de los pies; baja hasta que los muslos queden paralelos al suelo.",
+      "aviso": "La animación de free-exercise-db muestra la sentadilla goblet con pesa rusa: el movimiento es el mismo; con mancuerna, sujétala vertical al pecho.",
+      "pesoPor": "mancuerna"
+    },
+    "peso-muerto-rumano-mancuernas": {
+      "nombre": "Peso muerto rumano con mancuernas (énfasis en femoral)",
+      "musculo": "Isquiosurales",
+      "db": "Stiff-Legged_Dumbbell_Deadlift",
+      "alt": "Peso muerto rumano con barra",
+      "nota": "Rodillas ligeramente flexionadas, caderas hacia atrás y espalda recta; baja las mancuernas pegadas a las piernas hasta sentir el estiramiento del femoral y sube apretando el glúteo.",
+      "pesoPor": "mancuerna"
+    },
+    "remo-inclinado-mancuernas": {
+      "nombre": "Remo inclinado con mancuernas, codos abiertos",
+      "musculo": "Espalda",
+      "db": "Bent_Over_Two-Dumbbell_Row",
+      "alt": "Remo con barra inclinado, codos abiertos",
+      "nota": "Torso inclinado unos 45° con espalda recta; lleva las mancuernas hacia la cintura abriendo los codos unos 45° y junta los omóplatos sin encoger los hombros.",
+      "pesoPor": "mancuerna"
+    },
+    "peck-deck": {
+      "nombre": "Aperturas en peck deck",
+      "musculo": "Pecho",
+      "db": "Butterfly",
+      "alt": "Aperturas con mancuernas en banco plano",
+      "nota": "Espalda apoyada y codos a la altura de los hombros: cierra hasta juntar las manos sin impulso y abre lento hasta sentir el estiramiento."
+    },
+    "aduccion-cadera-polea": {
+      "nombre": "Aducción de cadera en polea con tobillera",
+      "musculo": "Aductores (cara interna del muslo)",
+      "db": "Cable_Hip_Adduction",
+      "alt": "Aducción de cadera tumbada de lado",
+      "nota": "Tobillera en el tobillo, cuerpo firme y sin balancear el torso; lleva la pierna hacia adentro cruzándola un poco por delante de la pierna de apoyo y vuelve lento."
+    },
+    "sentadilla-sumo-mancuerna": {
+      "nombre": "Sentadilla sumo con mancuerna",
+      "musculo": "Glúteos y cuádriceps",
+      "db": "Plie_Dumbbell_Squat",
+      "alt": "Sentadilla sumo con barra",
+      "nota": "Pies bien abiertos y punteras hacia afuera, mancuerna colgando entre las piernas con el torso erguido; baja manteniendo las rodillas hacia afuera y sube apretando el glúteo.",
+      "aviso": "No hay sentadilla sumo con mancuerna en free-exercise-db: la animación es la sentadilla plié con mancuerna, el patrón más cercano (postura amplia y punteras hacia afuera).",
+      "pesoPor": "mancuerna"
+    },
+    "step-up-mancuernas": {
+      "nombre": "Step-up en banco alto con mancuernas",
+      "musculo": "Glúteos y cuádriceps",
+      "db": "Dumbbell_Step_Ups",
+      "alt": "Zancada estática con mancuernas",
+      "nota": "Sube con una pierna empujando con el talón sin impulso de la pierna de abajo; baja controlado y alterna. Usa un banco alto para mayor recorrido.",
+      "pesoPor": "mancuerna"
+    },
+    "puente-gluteo-un-pie": {
+      "nombre": "Puente de glúteo a una pierna",
+      "musculo": "Glúteos e isquiosurales",
+      "db": "Single_Leg_Glute_Bridge",
+      "alt": "Puente de glúteo con banda elástica",
+      "nota": "Tumbado boca arriba con una rodilla flexionada y la otra pierna extendida o recogida; sube la cadera con una sola pierna apretando el glúteo 1 segundo sin arquear la espalda y baja lento."
     }
   },
   "usuarios": {
@@ -346,55 +428,70 @@
             {
               "ej": "press-banca-barra",
               "series": 4,
-              "reps": "10-15",
-              "descanso": "2 min"
+              "reps": "6-8",
+              "descanso": "2-3 min",
+              "alt": "Press con mancuernas en banco plano"
             },
             {
               "ej": "jalon-ancho",
               "series": 4,
-              "reps": "10-15",
-              "descanso": "90 s"
+              "reps": "8-10",
+              "descanso": "2 min",
+              "alt": "Dominadas asistidas"
             },
             {
               "ej": "press-inclinado-mancuernas",
               "series": 4,
-              "reps": "10-15",
-              "descanso": "90 s"
+              "reps": "8-10",
+              "descanso": "2 min",
+              "alt": "Flexiones con pies elevados"
             },
             {
               "ej": "remo-polea-ancho",
               "series": 4,
-              "reps": "10-15",
-              "descanso": "90 s"
+              "reps": "8-10",
+              "descanso": "2 min",
+              "alt": "Remo con barra inclinado"
             },
             {
               "ej": "press-hombro-mancuernas",
-              "series": 4,
-              "reps": "10-15",
-              "descanso": "90 s"
+              "series": 3,
+              "reps": "8-10",
+              "descanso": "2 min",
+              "alt": "Press de hombro con barra"
+            },
+            {
+              "ej": "aperturas-inclinadas-mancuernas",
+              "series": 3,
+              "reps": "12-15",
+              "descanso": "60 s",
+              "alt": "Aperturas en polea"
             },
             {
               "ej": "elevaciones-laterales-maquina",
               "series": 4,
-              "reps": "10-15",
-              "descanso": "60 s"
+              "reps": "12-15",
+              "descanso": "60 s",
+              "alt": "Elevaciones laterales con mancuernas"
             },
             {
               "ej": "ext-triceps-polea",
-              "series": 4,
-              "reps": "10-15",
-              "descanso": "60 s"
+              "series": 3,
+              "reps": "12-15",
+              "descanso": "60 s",
+              "alt": "Fondos en banco"
             },
             {
               "ej": "curl-predicador",
-              "series": 4,
-              "reps": "10-15",
-              "descanso": "60 s"
+              "series": 3,
+              "reps": "10-12",
+              "descanso": "60 s",
+              "alt": "Curl con barra EZ"
             }
           ]
         },
         "martes": {
-          "titulo": "tren inferior",
+          "titulo": "pierna",
           "ejercicios": [
             {
               "ej": "prensa-pierna",
@@ -404,9 +501,15 @@
             },
             {
               "ej": "sentadilla-hack",
-              "series": 3,
+              "series": 4,
               "reps": "8-10",
               "descanso": "2 min"
+            },
+            {
+              "ej": "zancada-estatica",
+              "series": 3,
+              "reps": "10 por pierna",
+              "descanso": "90 s"
             },
             {
               "ej": "ext-cuadriceps",
@@ -416,19 +519,13 @@
             },
             {
               "ej": "curl-femoral-tumbado",
-              "series": 3,
+              "series": 4,
               "reps": "10-12",
               "descanso": "60-90 s"
             },
             {
-              "ej": "adductores",
+              "ej": "curl-femoral-sentado",
               "series": 3,
-              "reps": "12-15",
-              "descanso": "60-90 s"
-            },
-            {
-              "ej": "abductores",
-              "series": 2,
               "reps": "12-15",
               "descanso": "60 s"
             },
@@ -437,15 +534,21 @@
               "series": 4,
               "reps": "10-15",
               "descanso": "60 s"
+            },
+            {
+              "ej": "pantorrillas-prensa",
+              "series": 3,
+              "reps": "15-20",
+              "descanso": "60 s"
             }
           ]
         },
         "miercoles": {
-          "titulo": "abdomen y complemento",
+          "titulo": "abdomen, hombro posterior, trapecio y antebrazo",
           "ejercicios": [
             {
               "ej": "crunch-polea",
-              "series": 3,
+              "series": 4,
               "reps": "12-15",
               "descanso": "60 s"
             },
@@ -462,8 +565,20 @@
               "descanso": "60 s"
             },
             {
-              "ej": "face-pull",
+              "ej": "plancha-lateral",
               "series": 3,
+              "reps": "20-30 s por lado",
+              "descanso": "60 s"
+            },
+            {
+              "ej": "face-pull",
+              "series": 4,
+              "reps": "12-15",
+              "descanso": "60 s"
+            },
+            {
+              "ej": "encogimientos-trapecio",
+              "series": 4,
               "reps": "12-15",
               "descanso": "60 s"
             },
@@ -478,74 +593,88 @@
               "series": 3,
               "reps": "12-15",
               "descanso": "60 s"
+            },
+            {
+              "ej": "extension-muneca",
+              "series": 3,
+              "reps": "15-20",
+              "descanso": "60 s"
             }
           ]
         },
         "jueves": {
-          "titulo": "tren superior: espalda, hombros y brazos",
+          "titulo": "tren superior (espalda, hombros y brazos)",
           "ejercicios": [
             {
               "ej": "remo-polea-codos45",
               "series": 4,
               "reps": "10-15",
-              "descanso": "90 s"
+              "descanso": "90 s",
+              "alt": "Remo con mancuerna a una mano"
             },
             {
               "ej": "jalon-supino",
               "series": 4,
               "reps": "10-15",
-              "descanso": "90 s"
+              "descanso": "90 s",
+              "alt": "Dominadas supinas asistidas con banda"
             },
             {
               "ej": "pullover-cuerda",
               "series": 4,
               "reps": "10-15",
-              "descanso": "60-90 s"
+              "descanso": "60-90 s",
+              "alt": "Pullover con mancuerna en banco"
             },
             {
               "ej": "face-pull",
               "series": 4,
               "reps": "10-15",
-              "descanso": "60 s"
+              "descanso": "60 s",
+              "alt": "Face pull con banda elástica"
             },
             {
               "ej": "press-triceps-maquina",
               "series": 4,
               "reps": "10-15",
-              "descanso": "90 s"
+              "descanso": "90 s",
+              "alt": "Fondos en banco"
             },
             {
               "ej": "ext-triceps-cabeza",
               "series": 4,
               "reps": "10-15",
-              "descanso": "60 s"
+              "descanso": "60 s",
+              "alt": "Extensión de tríceps con banda elástica sobre la cabeza"
             },
             {
               "ej": "curl-polea-baja",
               "series": 4,
               "reps": "10-15",
-              "descanso": "60 s"
+              "descanso": "60 s",
+              "alt": "Curl con mancuernas de pie"
             },
             {
               "ej": "curl-martillo",
               "series": 4,
               "reps": "10-15",
-              "descanso": "60 s"
+              "descanso": "60 s",
+              "alt": "Curl martillo con banda elástica"
             }
           ]
         },
         "viernes": {
-          "titulo": "glúteos",
+          "titulo": "glúteo intenso",
           "ejercicios": [
             {
               "ej": "hip-thrust",
-              "series": 4,
-              "reps": "8-10",
-              "descanso": "2 min"
+              "series": 5,
+              "reps": "6-8",
+              "descanso": "2-3 min"
             },
             {
               "ej": "peso-muerto-rumano",
-              "series": 3,
+              "series": 4,
               "reps": "8-10",
               "descanso": "2 min"
             },
@@ -556,15 +685,33 @@
               "descanso": "90 s"
             },
             {
+              "ej": "sentadilla-sumo-mancuerna",
+              "series": 3,
+              "reps": "10-12",
+              "descanso": "90 s"
+            },
+            {
+              "ej": "step-up-mancuernas",
+              "series": 3,
+              "reps": "8-10 por pierna",
+              "descanso": "90 s"
+            },
+            {
+              "ej": "puente-gluteo-un-pie",
+              "series": 3,
+              "reps": "10-12 por pierna",
+              "descanso": "60-90 s"
+            },
+            {
               "ej": "patada-gluteo-polea",
-              "series": 2,
-              "reps": "12-15",
+              "series": 3,
+              "reps": "12-15 por pierna",
               "descanso": "60 s"
             },
             {
-              "ej": "abductores",
+              "ej": "abduccion-cadera-polea",
               "series": 3,
-              "reps": "15-20",
+              "reps": "12-15 por lado",
               "descanso": "60 s"
             }
           ]
@@ -575,208 +722,315 @@
       "nombre": "Faylith",
       "dias": {
         "lunes": {
-          "titulo": "glúteos y femorales",
+          "titulo": "pierna (glúteo y femoral)",
           "ejercicios": [
             {
               "ej": "pull-through",
               "series": 4,
               "reps": "12-15",
-              "descanso": "90 s"
+              "descanso": "90 s",
+              "alt": "Pull through con banda elástica anclada"
             },
             {
               "ej": "prensa-pies-altos",
               "series": 4,
               "reps": "12-15",
-              "descanso": "90 s"
+              "descanso": "90 s",
+              "alt": "Sentadilla goblet con mancuerna, pies separados"
             },
             {
               "ej": "sentadilla-bulgara",
               "series": 4,
               "reps": "12-15 por pierna",
-              "descanso": "90 s"
+              "descanso": "90 s",
+              "alt": "Zancada estática con mancuernas"
             },
             {
-              "ej": "abduccion-cadera-polea",
-              "series": 4,
-              "reps": "12-15 por lado",
-              "descanso": "60 s"
+              "ej": "hip-thrust",
+              "series": 3,
+              "reps": "10-12",
+              "descanso": "90 s",
+              "alt": "Puente de glúteo con barra o mancuerna"
             },
             {
               "ej": "puente-gluteo",
               "series": 4,
               "reps": "12-15",
-              "descanso": "60 s"
+              "descanso": "60 s",
+              "alt": "Puente de glúteo con banda elástica sobre las rodillas"
             },
             {
               "ej": "patada-gluteo-polea",
               "series": 4,
-              "reps": "12-15",
-              "descanso": "60 s"
+              "reps": "12-15 por pierna",
+              "descanso": "60 s",
+              "alt": "Patada de glúteo con banda elástica"
             },
             {
               "ej": "curl-femoral-tumbado",
               "series": 4,
               "reps": "12-15",
-              "descanso": "60 s"
+              "descanso": "60 s",
+              "alt": "Curl femoral con banda elástica anclada"
             },
             {
               "ej": "curl-femoral-sentado",
               "series": 4,
               "reps": "12-15",
-              "descanso": "60 s"
+              "descanso": "60 s",
+              "alt": "Peso muerto rumano con mancuernas"
             }
           ]
         },
         "martes": {
-          "titulo": "tren superior",
+          "titulo": "espalda y poco brazo",
           "ejercicios": [
             {
               "ej": "remo-polea-codos45",
+              "series": 4,
+              "reps": "10-12",
+              "descanso": "90 s",
+              "alt": "Remo con banda elástica anclada, codos abiertos"
+            },
+            {
+              "ej": "remo-inclinado-mancuernas",
               "series": 3,
               "reps": "10-12",
-              "descanso": "90 s"
+              "descanso": "90 s",
+              "alt": "Remo con barra inclinado, codos abiertos"
             },
             {
               "ej": "jalon-supino",
               "series": 2,
               "reps": "12",
-              "descanso": "90 s"
+              "descanso": "90 s",
+              "alt": "Jalón con banda elástica anclada arriba"
             },
             {
               "ej": "face-pull",
-              "series": 3,
+              "series": 4,
               "reps": "12-15",
-              "descanso": "60 s"
+              "descanso": "60 s",
+              "alt": "Face pull con banda elástica"
             },
             {
               "ej": "pajaros-maquina",
-              "series": 3,
+              "series": 4,
               "reps": "12-15",
-              "descanso": "60 s"
+              "descanso": "60 s",
+              "alt": "Pájaros con mancuernas inclinada hacia adelante"
             },
             {
               "ej": "ext-triceps-cabeza",
               "series": 3,
               "reps": "12-15",
-              "descanso": "60 s"
+              "descanso": "60 s",
+              "alt": "Extensión de tríceps sobre la cabeza con mancuerna"
             },
             {
               "ej": "curl-martillo",
-              "nombre": "Curl martillo con mancuernas",
-              "series": 2,
+              "series": 3,
               "reps": "10-12",
-              "descanso": "60 s"
+              "descanso": "60 s",
+              "alt": "Curl martillo con banda elástica"
             },
             {
               "ej": "curl-predicador",
-              "series": 2,
+              "series": 3,
               "reps": "10-12",
-              "descanso": "60 s"
+              "descanso": "60 s",
+              "alt": "Curl con barra EZ"
             }
           ]
         },
         "miercoles": {
-          "titulo": "abdomen y bíceps",
-          "ejercicios": [
-            {
-              "ej": "crunch-polea",
-              "series": 3,
-              "reps": "12-15",
-              "descanso": "60 s"
-            },
-            {
-              "ej": "elevacion-piernas",
-              "series": 3,
-              "reps": "10-12",
-              "descanso": "60 s"
-            },
-            {
-              "ej": "plancha",
-              "series": 3,
-              "reps": "30-45 s",
-              "descanso": "60 s"
-            },
-            {
-              "ej": "dead-bug",
-              "series": 3,
-              "reps": "10 por lado",
-              "descanso": "60 s"
-            },
-            {
-              "ej": "curl-alterno",
-              "series": 3,
-              "reps": "10-12",
-              "descanso": "60 s"
-            },
-            {
-              "ej": "curl-martillo",
-              "series": 3,
-              "reps": "10-12",
-              "descanso": "60 s"
-            }
-          ]
-        },
-        "jueves": {
-          "titulo": "cuádriceps",
+          "titulo": "pierna (cuádriceps, femoral y pantorrilla)",
           "ejercicios": [
             {
               "ej": "sentadilla-hack",
               "series": 4,
               "reps": "8-10",
-              "descanso": "2 min"
+              "descanso": "2 min",
+              "alt": "Sentadilla con barra"
             },
             {
               "ej": "prensa-pierna",
-              "series": 3,
+              "series": 4,
               "reps": "10-12",
-              "descanso": "2 min"
+              "descanso": "2 min",
+              "nombre": "Prensa de pierna (pies a la altura media)",
+              "alt": "Sentadilla goblet con mancuerna"
+            },
+            {
+              "ej": "sentadilla-goblet",
+              "series": 3,
+              "reps": "12",
+              "descanso": "90 s",
+              "alt": "Sentadilla con mancuernas a los lados"
             },
             {
               "ej": "ext-cuadriceps",
-              "series": 3,
+              "series": 4,
               "reps": "12-15",
-              "descanso": "60-90 s"
+              "descanso": "60-90 s",
+              "alt": "Sentadilla con talones elevados y mancuerna"
             },
             {
-              "ej": "adductores",
+              "ej": "curl-femoral-tumbado",
+              "series": 4,
+              "reps": "10-12",
+              "descanso": "60-90 s",
+              "alt": "Curl femoral con banda elástica anclada"
+            },
+            {
+              "ej": "curl-femoral-sentado",
               "series": 3,
               "reps": "12-15",
-              "descanso": "60 s"
+              "descanso": "60 s",
+              "alt": "Peso muerto rumano a una pierna con mancuerna"
+            },
+            {
+              "ej": "peso-muerto-rumano-mancuernas",
+              "series": 3,
+              "reps": "10-12",
+              "descanso": "90 s",
+              "alt": "Peso muerto rumano con barra"
+            },
+            {
+              "ej": "pantorrillas",
+              "series": 4,
+              "reps": "12-15",
+              "descanso": "60 s",
+              "alt": "Elevación de pantorrillas con mancuernas, de pie en un escalón"
+            },
+            {
+              "ej": "pantorrillas-prensa",
+              "series": 3,
+              "reps": "15-20",
+              "descanso": "60 s",
+              "alt": "Elevación de pantorrillas a una pierna con mancuerna"
+            }
+          ]
+        },
+        "jueves": {
+          "titulo": "abdomen, pecho ligero y brazos",
+          "ejercicios": [
+            {
+              "ej": "crunch-polea",
+              "series": 4,
+              "reps": "12-15",
+              "descanso": "60 s",
+              "alt": "Crunch en el suelo"
+            },
+            {
+              "ej": "elevacion-piernas",
+              "series": 3,
+              "reps": "10-12",
+              "descanso": "60 s",
+              "alt": "Elevación de rodillas tumbada"
+            },
+            {
+              "ej": "plancha",
+              "series": 3,
+              "reps": "30-45 s",
+              "descanso": "60 s",
+              "alt": "Plancha lateral"
+            },
+            {
+              "ej": "dead-bug",
+              "series": 3,
+              "reps": "10 por lado",
+              "descanso": "60 s",
+              "alt": "Bird dog"
+            },
+            {
+              "ej": "peck-deck",
+              "series": 3,
+              "reps": "12-15",
+              "descanso": "60 s",
+              "alt": "Aperturas con mancuernas en banco plano"
+            },
+            {
+              "ej": "ext-triceps-cuerda",
+              "series": 3,
+              "reps": "12-15",
+              "descanso": "60 s",
+              "alt": "Extensión de tríceps con banda elástica"
+            },
+            {
+              "ej": "curl-alterno",
+              "series": 3,
+              "reps": "10-12",
+              "descanso": "60 s",
+              "alt": "Curl con barra EZ"
+            },
+            {
+              "ej": "curl-polea-baja",
+              "series": 3,
+              "reps": "12-15",
+              "descanso": "60 s",
+              "alt": "Curl con mancuernas de pie"
             }
           ]
         },
         "viernes": {
-          "titulo": "glúteos",
+          "titulo": "glúteo intenso",
           "ejercicios": [
             {
               "ej": "hip-thrust",
-              "series": 4,
-              "reps": "8-12",
-              "descanso": "2 min"
+              "series": 5,
+              "reps": "6-8",
+              "descanso": "2-3 min",
+              "alt": "Puente de glúteo con barra"
             },
             {
               "ej": "sentadilla-hack-un-pie",
               "series": 3,
               "reps": "8-10 por pierna",
-              "descanso": "90 s"
+              "descanso": "90 s",
+              "alt": "Sentadilla búlgara con mancuernas"
+            },
+            {
+              "ej": "sentadilla-sumo-mancuerna",
+              "series": 3,
+              "reps": "10-12",
+              "descanso": "90 s",
+              "alt": "Sentadilla sumo con barra"
+            },
+            {
+              "ej": "step-up-mancuernas",
+              "series": 3,
+              "reps": "8-10 por pierna",
+              "descanso": "90 s",
+              "alt": "Zancada estática con mancuernas"
+            },
+            {
+              "ej": "puente-gluteo-un-pie",
+              "series": 3,
+              "reps": "10-12 por pierna",
+              "descanso": "60-90 s",
+              "alt": "Puente de glúteo con banda elástica"
             },
             {
               "ej": "patada-gluteo-polea",
-              "series": 3,
-              "reps": "12-15",
-              "descanso": "60 s"
+              "series": 4,
+              "reps": "12-15 por pierna",
+              "descanso": "60 s",
+              "alt": "Patada de glúteo con banda elástica"
             },
             {
-              "ej": "abductores",
-              "series": 3,
-              "reps": "15-20",
-              "descanso": "60 s"
+              "ej": "abduccion-cadera-polea",
+              "series": 4,
+              "reps": "12-15 por lado",
+              "descanso": "60 s",
+              "alt": "Abducción de cadera con banda elástica, de pie o tumbada de lado"
             },
             {
-              "ej": "pull-through",
+              "ej": "aduccion-cadera-polea",
               "series": 3,
-              "reps": "12-15",
-              "descanso": "60-90 s"
+              "reps": "12-15 por lado",
+              "descanso": "60 s",
+              "alt": "Aducción de cadera tumbada de lado"
             }
           ]
         }

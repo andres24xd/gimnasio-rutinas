@@ -15,13 +15,13 @@ Sin backend: todo se guarda en `localStorage` del dispositivo y la app funciona 
 
 ```
 index.html          pantalla y contenedores
-css/styles.v8.css  estilos (mobile-first, modo oscuro, tema azul/rosa por usuario)
-js/app.v8.js        lógica: vistas, series, temporizadores, progresión, gráficas
+css/styles.v9.css  estilos (mobile-first, modo oscuro, tema azul/rosa por usuario)
+js/app.v9.js        lógica: vistas, series, temporizadores, progresión, gráficas
 rutinas.json        TODAS las rutinas y el catálogo de ejercicios (acá se edita)
 sw.js               service worker (caché offline)
 manifest.webmanifest datos para instalarla como app
 fonts/              Manrope y Sora (woff2 self-hosted, subconjunto latin)
-img/ex/             animaciones (2 imágenes por ejercicio)
+img/ex/             animaciones en WebP (2 imágenes por ejercicio)
 icons/              iconos de la app
 ```
 
@@ -29,12 +29,12 @@ icons/              iconos de la app
 
 - Tema oscuro con acento por usuario: **Andres** en azul y **Faylith** en rosa/coral.
 - Títulos en **Sora** y texto en **Manrope**, servidas localmente (funcionan offline).
-- Para cambiar un color de acento, editar las variables `--acc-rgb`, `--acc` y `--acc-2` en `css/styles.v8.css`.
+- Para cambiar un color de acento, editar las variables `--acc-rgb`, `--acc` y `--acc-2` en `css/styles.v9.css`.
 
 ## Actualizaciones en el celular
 
-- El nombre de `css/styles.v8.css` y `js/app.v8.js` incluye la versión: al publicar una versión
-  nueva, hay que renombrarlos (por ejemplo `styles.v9.css`), actualizarlos en `index.html` y `sw.js`,
+- El nombre de `css/styles.v9.css` y `js/app.v9.js` incluye la versión: al publicar una versión
+  nueva, hay que renombrarlos (por ejemplo `styles.v10.css`), actualizarlos en `index.html` y `sw.js`,
   y subir `VERSION`/`CACHE` en `sw.js`. Así una caché vieja del celular no puede servir archivos viejos.
 - Al abrir la app con internet, el service worker nuevo se activa enseguida (las fotos se precargan
   después, en segundo plano) y la página se recarga una sola vez.

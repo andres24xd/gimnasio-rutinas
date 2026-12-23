@@ -1,12 +1,12 @@
 /* Service Worker: la app funciona sin internet */
-const VERSION = '8';
+const VERSION = '9';
 const CACHE = 'gimnasio-v' + VERSION;
 /* Los nombres de CSS y JS llevan la versión: así una caché vieja del celular
    no puede devolver los archivos viejos cuando se publica una versión nueva. */
 const SHELL = [
   'index.html',
-  'css/styles.v8.css',
-  'js/app.v8.js',
+  'css/styles.v9.css',
+  'js/app.v9.js',
   'rutinas.json',
   'manifest.webmanifest',
   'fonts/manrope-latin.woff2',
@@ -25,7 +25,7 @@ function imagenesDeRutinas(texto) {
     });
     const urls = [];
     ids.forEach((db) => {
-      urls.push('img/ex/' + db + '_0.jpg', 'img/ex/' + db + '_1.jpg');
+      urls.push('img/ex/' + db + '_0.webp', 'img/ex/' + db + '_1.webp');
     });
     return urls;
   } catch (e) {
